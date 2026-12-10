@@ -48,3 +48,25 @@ model" failed: the drafter was called again. Cause: map workers finish in any or
 the evidence list (and therefore the drafter prompt and its cache key) changed between
 runs. Fix: sort map output by chunk id before validation. The test now replaces `claude`
 with a script that fails if called, and asserts zero calls on the rerun.
+
+**Full run.** One cold run over all 3,240 files: 232 s, 107 model calls, haiku map on 8
+workers. Chunk C006 failed twice with "Invalid control character" (a raw control
+character inside a JSON string). The parser now uses `json.loads(strict=False)`; a rerun
+retried only that chunk.
+
+**The clusterer gave up on most labels.** The summary line said 935 of 1,552 labels were
+left unassigned, which meant over half of the validated evidence belonged to no
+process. One sonnet call does not reliably place that many labels. I added an
+`assigner` agent: the labels left out go in batches of 200 with the named process list,
+and each one is placed or marked "none". Result: 518 grouped, 649 placed, 418 judged
+not a process, 0 unanswered. The map cache was reused, so no re-reading.
+
+**Artifact threshold.** With the planned $400/month threshold, nothing qualified: the
+archive is a sample, so per-month rates are low. I set $50/month ($600/year) with
+the payback argument in `oa/metrics.py` and NOTES, and say there that it was chosen after
+seeing the data. 9 drafts, all passed the citation check.
+
+**Checks.** `python3 -m oa.spotcheck --all`: 1,956/1,956 quotes found at their offsets.
+A rerun with a `claude` stub that fails if called: 0 model calls, 120 cache hits.
+Every dashboard route rendered in a headless browser with no console errors. `/observe` was
+run once headless (output in `out/logs/slash-observe-output.txt`).

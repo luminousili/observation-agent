@@ -1,0 +1,35 @@
+The run finished. The pipeline made no model calls, because everything came from the cache.
+
+**1. Run summary** (`out/logs/latest-run.json`)
+- **Files read:** 3,240 (3,205 unique messages, 6.79M characters).
+- **Duplicate files:** 35.
+- **Dates:** 1 missing, 1 unparseable and 1 out of range.
+- **Chunks:** 104, with 0 failed. The largest file, `corpus/farmer-d/logistics/3221.`, took 8 chunks.
+- **Claims:** 2,005 came from the workers. 1,956 were kept and 49 were dropped.
+- **Drop reasons:** 34 for `quote_not_in_file` and 15 for `quote_too_short`.
+- **Model calls vs cache hits:** 0 calls, 120 cache hits, 0 model failures.
+- **Run time:** 0.9 s.
+- **Clustering:**
+  - There were 1,585 distinct labels, which became 25 processes.
+  - The clusterer grouped 518 labels and the assigner placed 649 more.
+  - 418 labels were judged not to be a recurring process.
+  - 4 labels ended up in two processes.
+- **Artifacts:** 9 drafted for 9 eligible opportunities, with none dropped.
+
+**2. Top five opportunities** (first table in `out/report.md`)
+
+The report ranks 25 opportunities, 12.3 hours/month and $1,042/month in total.
+
+| # | Opportunity | $/month |
+|---|---|---|
+| 1 | California capacity and market reports | $94 |
+| 2 | Pipeline volume and imbalance reconciliation | $85 |
+| 3 | Allocation error and meter correction | $85 |
+| 4 | Invoice and price verification | $76 |
+| 5 | Congestion and ISO settlement reporting | $76 |
+
+**3. Spot check:** 10 of 10 quotes were found verbatim at their recorded offsets.
+
+**4. Exit code:** I didn't capture it, because the shell blocked the `echo` that would have printed it. There were no failed chunks and no usage-limit message, and the run reported `done`, so it looks like a normal exit.
+
+You can open the dashboard with `./observe`. It serves on http://127.0.0.1:8765.
