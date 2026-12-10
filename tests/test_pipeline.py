@@ -5,6 +5,7 @@ and the rerun test uses tests/no_claude.sh, which fails if it is ever invoked.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -12,6 +13,7 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+from html.parser import HTMLParser
 
 from oa import cite, corpus, metrics, pipeline, runner, serve
 
@@ -220,6 +222,82 @@ class EndToEndTests(unittest.TestCase):
         msgs = json.loads(src.split("window.OA_MSGS = ", 1)[1].rstrip().rstrip(";"))
         for e in data["evidence"]:
             self.assertEqual(msgs[e["msg"]]["raw"][e["start"]:e["end"]], e["quote"])
+
+
+class NumberScan(HTMLParser):
+    """Collects text with a digit that is not inside a link or an allowed wrapper.
+    Allowed: class txt (words copied from a message or written by a model), input (an assumption or
+    setting, not a finding), self (a count of the rows listed directly under it), quote, raw."""
+    OK = {"txt", "input", "self", "quote", "raw"}
+    VOID = {"br", "hr", "img", "meta", "link", "input"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack, self.bad = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append((tag, set((dict(attrs).get("class") or "").split())))
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        if re.search(r"\d", data) and not any(t == "a" or c & self.OK for t, c in self.stack):
+            self.bad.append(data.strip()[:80])
+
+
+def crawl(dash):
+    """Render every page reachable by in-app links, through the real app.js on a stub DOM."""
+    out = subprocess.run(["node", os.path.join(HERE, "render_pages.js"), dash], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+@unittest.skipUnless(shutil.which("node"), "node is needed to run the dashboard code")
+class DashboardLinkTests(unittest.TestCase):
+    def check(self, dash):
+        res = crawl(dash)
+        self.assertGreater(len(res["pages"]), 5)
+        bad = []
+        for hash_, html in list(res["pages"].items()) + [("footer", res["foot"])]:
+            self.assertNotIn("not found", html.lower(), hash_)  # every link resolves to a real page
+            sc = NumberScan()
+            sc.feed(html)
+            sc.close()
+            bad += [(hash_, t) for t in sc.bad]
+        self.assertEqual(sorted(set(t for _, t in bad))[:15], [])
+        for page in ("#/method", "#/evidence"):
+            self.assertIn(page, res["pages"])
+        return res
+
+    def test_every_number_is_a_link_or_a_marked_input(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            corpus_dir = os.path.join(tmp, "corpus")
+            shutil.copytree(os.path.join(FIX, "smith-j"), os.path.join(corpus_dir, "smith-j"))
+            saved = metrics.ARTIFACT_MIN_USD
+            metrics.ARTIFACT_MIN_USD = 0
+            os.environ["OA_CLAUDE_BIN"] = os.path.join(HERE, "fake_claude.py")
+            try:
+                pipeline.main(["--corpus", corpus_dir, "--out", os.path.join(tmp, "out"), "--cache", os.path.join(tmp, "c"), "--no-serve"])
+            finally:
+                metrics.ARTIFACT_MIN_USD = saved
+                del os.environ["OA_CLAUDE_BIN"]
+            res = self.check(os.path.join(tmp, "out", "dashboard"))
+            self.assertTrue(any(h.startswith("#/a/") for h in res["pages"]))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_shipped_dashboard(self):
+        dash = os.path.join(ROOT, "out", "dashboard")
+        if not os.path.isdir(dash):
+            self.skipTest("no shipped out/")
+        res = self.check(dash)
+        for kind in ("files", "unique", "dups", "missing"):
+            self.assertIn("#/list/" + kind, res["pages"])
+        self.assertIn("#/claims/kept", res["pages"])
 
 
 class ServeTests(unittest.TestCase):

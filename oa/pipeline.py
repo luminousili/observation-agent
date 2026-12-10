@@ -379,7 +379,7 @@ def main(argv=None):
         "drop_reasons": dict(reasons), "cluster": cl_stats, "artifact_problems": art_problems,
         "models": {"map": a.map_model, "cluster": a.reduce_model, "draft": a.reduce_model},
     }
-    render.write_all(a.out, ROOT, run, messages, kept, ranked, unranked, arts)
+    render.write_all(a.out, ROOT, run, messages, kept, ranked, unranked, arts, dropped)
     log(f"done in {run['seconds']}s: {len(ranked)} ranked opportunities, "
         f"${sum(p['usd_per_month'] for p in ranked):,}/month; {runner.calls} model calls, "
         f"{runner.hits} cache hits, {len(failed)} failed chunks, {len(art_problems)} artifacts not drafted")

@@ -73,7 +73,7 @@ def report_markdown(run, ranked, unranked, kept, by_id, arts):
     return "\n".join(L) + "\n"
 
 
-def write_all(out, root, run, messages, kept, ranked, unranked, arts):
+def write_all(out, root, run, messages, kept, ranked, unranked, arts, dropped=()):
     by_id = {m.id: m for m in messages}
     art_dir = os.path.join(out, "artifacts")
     shutil.rmtree(art_dir, ignore_errors=True)
@@ -87,19 +87,16 @@ def write_all(out, root, run, messages, kept, ranked, unranked, arts):
             open(os.path.join(art_dir, name), "w", encoding="utf-8").write(md)
             art_out[p["id"]] = {**a, "file": f"artifacts/{name}"}
 
-    # Messages the dashboard can open: every cited one and both ends of every listed reply gap.
-    needed = {o["msg"] for o in kept}
-    for p in ranked + unranked:
-        for _, x, y in p["reply_gaps"]:
-            needed.update((x, y))
+    # Every message is embedded so every count on the dashboard can list the messages behind it.
     msgs = {m.id: {"path": m.path, "dups": m.dup_paths, "from": m.sender, "to": m.to, "cc": m.cc,
                    "subject": m.subject, "date": m.date_raw, "date_status": m.date_status,
                    "thread": m.thread, "raw": m.raw}
-            for m in messages if m.id in needed}
+            for m in messages}
     evidence = [{"msg": o["msg"], "quote": o["quote"], "start": o["start"], "end": o["end"],
                  "label": o["process"], "category": o["category"], "stall": o["stall"], "chunk": o["chunk"]}
                 for o in kept]
-    data = {"run": run, "rate_usd": metrics.RATE_USD,
+    lost = [{"msg": d["msg"], "label": d.get("process", ""), "quote": d.get("quote", ""), "reason": d["reason"]} for d in dropped]
+    data = {"run": run, "dropped": lost, "rate_usd": metrics.RATE_USD,
             "assumptions": {k: {"minutes": v[0], "share": v[1], "basis": v[2]} for k, v in metrics.ASSUMPTIONS.items()},
             "thresholds": {"min_touches": metrics.MIN_TOUCHES, "min_active_months": metrics.MIN_ACTIVE_MONTHS,
                            "artifact_min_usd": metrics.ARTIFACT_MIN_USD, "artifact_max": metrics.ARTIFACT_MAX,

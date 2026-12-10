@@ -1,6 +1,6 @@
 {
  "run": {
-  "stamp": "20261210-154525",
+  "stamp": "20261210-171244",
   "seconds": 0.5,
   "stages": {
    "read": 0.3,
@@ -80,6 +80,320 @@
    "draft": "sonnet"
   }
  },
+ "dropped": [
+  {
+   "msg": "M0024",
+   "label": "business continuity seat assignment testing",
+   "quote": "you will be able to test your seat for functionality every Thursday from 3-6pm.  Testing is not required",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0024",
+   "label": "business continuity seat assignment testing",
+   "quote": "Attached you will find a list that reflects your seat assignments for Business Continuity Planning (BCP).",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0048",
+   "label": "system process review and feedback",
+   "quote": "On # 1 I would eliminate that processing. In addition, can we delete/hide/not access old paths that haven't been used",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0069",
+   "label": "investigating disputed supply deal pathing",
+   "quote": "I'm trying to find out why GEPL was added to",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0083",
+   "label": "intercompany deal correction and booking",
+   "quote": "Julie zeroed this out, but O'Neal put it back.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0090",
+   "label": "deal price verification with counterparties",
+   "quote": "I sent this issue to Danny back in January and he said the IF price was correct",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0140",
+   "label": "park and lend balance reporting from hub",
+   "quote": "We are not receiving timely information from the Hub regarding our Park and Lend Agreement.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0161",
+   "label": "imbalance variance investigation on park loan",
+   "quote": "we are seeing some OA variances between flash to actual on the PLE contracts on PGEV for 10/00-12/00.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0193",
+   "label": "daily estimated actuals distribution",
+   "quote": "ESTIMATED Actuals",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M0353",
+   "label": "monthly customer volume file reconciliation",
+   "quote": "COPANNO CHANGES",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M0435",
+   "label": "monthly rc report review for misposted charges",
+   "quote": "please review your RC reports for January 2000 and make sure that there aren't any PC purchases charged to your RC",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0452",
+   "label": "customer list data request",
+   "quote": "Wrong again",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M0469",
+   "label": "monthly well volume nomination change",
+   "quote": "EOG  is having problems with that same well 6296 but this time it's compressor problems.  They would like to drop the volume again to 4400.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0490",
+   "label": "interconnect nomination shortfall notice",
+   "quote": "I'm not buying any spot gas for day 9.  We will be in a partial non-take situation",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0616",
+   "label": "customer interconnect volume variance reconciliation",
+   "quote": "Sherlyn Schumack will provide Stacey Neuweiler with volume variances by day and contract as soon as possible",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0616",
+   "label": "customer invoice rate variance correction",
+   "quote": "There are four invoices from 1999 production where PG&E was underpaid, so Heidi and Greg will work to correct those months",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0859",
+   "label": "monthly nomination entry for plant requirements",
+   "quote": "So, I added 5,000 for September (#139057 @ GD) in addition to the 34,000 they 'nom'd.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0860",
+   "label": "daily weekend gas control meter notes",
+   "quote": "Please check all meters impacted to make sure that I Pop\u0019d and Mop\u0019d correctly.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M0864",
+   "label": "allocation exception review for meters",
+   "quote": "If I should be asking someone else, please let me know. The volume is steady between 150 and 200 per day.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M1052",
+   "label": "unaccounted gas write-off approval request",
+   "quote": "Logistics needs approval to write-off these volumes to Unaccounted for Gas Loss.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M1202",
+   "label": "employee termination access removal requests",
+   "quote": "Please send these lists to these three people in lieu of Darron and I.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M1218",
+   "label": "daily master termination log maintenance",
+   "quote": "Attached is the Daily Termination List for January 25 as well as the Master Termination Log",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M1230",
+   "label": "bankruptcy book deal move script",
+   "quote": "Move deals as of 1/1/02",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1233",
+   "label": "integration testing status reporting",
+   "quote": "All Netco (UBS) employee's LAN NT user-id's will be changed to a new file server (anticipated Friday 02/01).",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M1546",
+   "label": "trader book admin assignment list",
+   "quote": "Trader   Book Admin",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1607",
+   "label": "daily credit report distribution",
+   "quote": "Today's credit report",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1807",
+   "label": "december post id lookup for reporting",
+   "quote": "Here they are",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1816",
+   "label": "daily price curve delivery to counterparty",
+   "quote": "Sorry wrong address",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1837",
+   "label": "exchange of routine work notices",
+   "quote": "Cool sites!",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M1912",
+   "label": "daily position report distribution",
+   "quote": "Subject: 12/21 DPR",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M2065",
+   "label": "book setup request and confirmation",
+   "quote": "This book is for the West desk.  Please call if you have any questions.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2079",
+   "label": "moving equipment via churn requests",
+   "quote": "the person who came to move the monitors said that they would come back on Monday or Tuesday and here it is Wednesday and nothing has been done.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2100",
+   "label": "new trade zone setup for pipeline",
+   "quote": "George, we need a new trade zone added for a new pipe (Wildhorse Energy ",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2246",
+   "label": "travel itinerary bed type confirmation",
+   "quote": "I had left a message asking for two double beds.  You sent me another itinerary, but it still indicates a single king.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2348",
+   "label": "prospective customer market outreach",
+   "quote": "Just checking to see if you have heard who may be supplying the supply for this plant?",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2423",
+   "label": "employee time reports submission",
+   "quote": "Please submit....",
+   "reason": "message_not_in_workers_batch"
+  },
+  {
+   "msg": "M2433",
+   "label": "monthly capacity release report distribution",
+   "quote": "Attached is the Transwestern Capacity Release Report that lists all capacity release transactions for the period effective 1/1/2002.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2491",
+   "label": "monthly volume reconciliation with pipeline",
+   "quote": "Richard, you had printed Location Quantity Summary Lists for me.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2674",
+   "label": "pulling recorded phone tapes for disputes",
+   "quote": "Anyway we will probably need to pull tapes for Giers conversations with LA.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2684",
+   "label": "benefits enrollment form collection",
+   "quote": "I am requesting that all employee's accepting offers return any outstanding forms to my new desk location",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2751",
+   "label": "contractual cut deal annuity calculation",
+   "quote": "we need to zero out all cut deals in Enpower, we then need to calculate the value of the deals and make an annuity.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2771",
+   "label": "nightly preschedule counterparty checkouts",
+   "quote": "Please begin adjusting your nightly schedule checkout and/or cuts procedure accordingly",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2793",
+   "label": "monthly new generation report distribution",
+   "quote": "please report any er",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M2796",
+   "label": "legal document mailing to counterparties",
+   "quote": "This was meant for you.",
+   "reason": "quote_too_short"
+  },
+  {
+   "msg": "M2810",
+   "label": "outage market response and procedure email",
+   "quote": "please use the fundies website to send out a message confirming it to Traders and RT.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2821",
+   "label": "el paso deal entry convention reminder",
+   "quote": "All El Paso Electric Deals and related deals for El Paso Electric need to be in MST.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2822",
+   "label": "evening peak trading strategy briefing",
+   "quote": "The time zone change has pushed the evening peak back to HE 18 through HE 19.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2851",
+   "label": "position report reconciliation across systems",
+   "quote": "The position manager looked like it would offer several improvements over Real-Time's current position and report reconciliation methods.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2892",
+   "label": "counterparty trade booking reassignment notice",
+   "quote": "If you trade in the future with either of these CPs, please book them with the appropriate CP.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2953",
+   "label": "intra-book revenue annuity transfers",
+   "quote": "All these annuities cannot just be killed as they liquidated on the 26th--of February.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M2969",
+   "label": "shift checkout and counterparty dispute handling",
+   "quote": "Disputes with counterparties will quickly erase this opportunity.",
+   "reason": "quote_not_in_file"
+  },
+  {
+   "msg": "M3039",
+   "label": "ramp down unit dispatch instruction",
+   "quote": "they should still be the last units down (Copper off, then the steamer, then FC's)",
+   "reason": "quote_not_in_file"
+  }
+ ],
  "rate_usd": 85,
  "assumptions": {
   "change_request": {
@@ -1201,13 +1515,13 @@
     ],
     [
      0.1,
-     "M0809",
-     "M0812"
+     "M0006",
+     "M0005"
     ],
     [
      0.1,
-     "M0006",
-     "M0005"
+     "M0809",
+     "M0812"
     ],
     [
      0.0,
