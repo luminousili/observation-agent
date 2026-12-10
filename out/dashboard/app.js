@@ -38,13 +38,13 @@
       "Values use a blended rate of " + usd(D.rate_usd) + " per hour.</p>" +
       '<div class="kpis">' +
       '<div class="kpi"><div class="label">Monthly value</div><div class="value">' + link("#/ranked", usd(total)) +
-      '</div><div class="sub">across ' + D.ranked.length + " ranked opportunities</div></div>" +
+      '</div><div class="sub">across ' + link("#/ranked", D.ranked.length + " ranked opportunities") + "</div></div>" +
       '<div class="kpi"><div class="label">Hours per month</div><div class="value">' + link("#/ranked", hours.toFixed(1)) +
       '</div><div class="sub">of manual handling an automation could remove</div></div>' +
       '<div class="kpi"><div class="label">Verified quotes</div><div class="value">' + link("#/evidence", fmt(D.evidence.length)) +
-      '</div><div class="sub">' + fmt(run.claims_dropped) + " model claims " + link("#/method", "rejected") + "</div></div>" +
+      '</div><div class="sub">' + link("#/method", fmt(run.claims_dropped) + " model claims rejected") + "</div></div>" +
       '<div class="kpi"><div class="label">Emails read</div><div class="value">' + link("#/method", fmt(c.files_read)) +
-      '</div><div class="sub">' + fmt(c.unique_messages) + " unique, " + c.duplicate_files + " duplicates</div></div></div>" +
+      '</div><div class="sub">' + link("#/method", fmt(c.unique_messages) + " unique, " + c.duplicate_files + " duplicates") + "</div></div></div>" +
       '<h2 id="ranked">Ranked opportunities</h2><table><thead><tr><th>#</th><th>Opportunity</th><th>Work type</th>' +
       '<th class="r">Messages</th><th class="r">Per month</th><th class="r">Hours / mo</th><th class="r">$ / mo</th>' +
       '<th class="r">Running total</th><th>Draft</th></tr></thead><tbody>';
@@ -99,14 +99,15 @@
     }
     h += "</div><aside>";
     if (p.rank) {
+      var all = "#/p/" + p.id + "/all";  // every figure below comes from these messages
       h += '<div class="panel" id="formula"><h3>How the estimate is built</h3><div class="formula num">' +
         link("#/p/" + p.id + "/all", "<b>" + p.touches_dated + "</b> dated messages") + '<span class="op">&divide;</span>' +
-        "<b>" + p.span_months + "</b> months (" + esc(p.first) + " to " + esc(p.last) + ")<br>" +
-        '<span class="op">=</span><b>' + p.rate_per_month.toFixed(2) + "</b> per month<br>" +
+        link(all, "<b>" + p.span_months + "</b> months (" + esc(p.first) + " to " + esc(p.last) + ")") + "<br>" +
+        '<span class="op">=</span>' + link(all, "<b>" + p.rate_per_month.toFixed(2) + "</b> per month") + "<br>" +
         '<span class="op">&times;</span>' + link("#/method", "<b>" + p.minutes_per_touch + "</b> min per touch") +
         '<span class="op">&times;</span>' + link("#/method", "<b>" + p.automatable_share + "</b> automatable") + '<span class="op">&divide;</span>60<br>' +
-        '<span class="op">=</span><b>' + p.hours_per_month.toFixed(1) + "</b> hours per month<br>" +
-        '<span class="op">&times;</span>' + usd(D.rate_usd) + '/h <span class="op">=</span><b>' + usd(p.usd_per_month) + "</b> per month</div>" +
+        '<span class="op">=</span>' + link(all, "<b>" + p.hours_per_month.toFixed(1) + "</b> hours per month") + "<br>" +
+        '<span class="op">&times;</span>' + link("#/method", usd(D.rate_usd) + "/h") + ' <span class="op">=</span>' + link(all, "<b>" + usd(p.usd_per_month) + "</b> per month") + "</div>" +
         '<p class="note">Minutes and share are assumptions for "' + esc(CAT[p.category]) + '" work: ' + esc(ass.basis) +
         (p.undated ? " " + p.undated + " undated message(s) count as evidence but not in the rate." : "") + "</p></div>";
     } else {

@@ -1,591 +1,637 @@
 # Where the time goes: automation opportunities in the mail archive
 
-Run 20261210-152917. Read **3,240 files** (3,205 unique messages, 35 duplicate files) in 104 batches. 1,956 cited observations kept, 49 dropped by the citation check.
+Run 20261210-154525. Read **3,240 files** (3,205 unique messages, 35 duplicate files) in 104 batches. 1,957 cited observations kept, 52 dropped by the citation check.
 
-**25 ranked opportunities, 12.3 hours/month, $1,042/month at $85/hour.**
+**27 ranked opportunities, 14.5 hours/month, $1,230/month at $85/hour.**
 
 Formula for every row: messages with dated evidence / months spanned = touches per month; touches x minutes per touch x automatable share / 60 = hours per month; hours x $85 = dollars per month. Minutes and shares are assumptions per work type (table at the end).
 
 | # | Opportunity | Work type | Messages | Touches/mo | h/mo | $/mo | Running $ | Artifact |
 |---|---|---|---|---|---|---|---|---|
-| 1 | California capacity and market reports | recurring_report | 27 | 4.58 | 1.1 | $94 | $94 | [checklist](artifacts/P02-california-capacity-and-market-reports.md) |
-| 2 | Pipeline volume and imbalance reconciliation | data_reconciliation | 110 | 4.01 | 1.0 | $85 | $179 | [template](artifacts/P06-pipeline-volume-and-imbalance-reconciliation.md) |
-| 3 | Allocation error and meter correction | data_reconciliation | 95 | 3.96 | 1.0 | $85 | $264 | [template](artifacts/P07-allocation-error-and-meter-correction.md) |
-| 4 | Invoice and price verification | data_reconciliation | 96 | 3.6 | 0.9 | $76 | $340 | [checklist](artifacts/P08-invoice-and-price-verification.md) |
-| 5 | Congestion and ISO settlement reporting | data_reconciliation | 25 | 3.47 | 0.9 | $76 | $416 | [checklist](artifacts/P23-congestion-and-iso-settlement-reporting.md) |
-| 6 | Deal extensions for unallocated meter flow | change_request | 109 | 4.56 | 0.7 | $59 | $475 | [template](artifacts/P04-deal-extensions-for-unallocated-meter-flow.md) |
-| 7 | Contract and ticket setup | contract_admin | 92 | 3.54 | 0.7 | $59 | $534 | [template](artifacts/P20-contract-and-ticket-setup.md) |
-| 8 | Unaccounted gas write-off approvals | data_reconciliation | 40 | 2.6 | 0.7 | $59 | $593 | [template](artifacts/P05-unaccounted-gas-write-off-approvals.md) |
-| 9 | Monthly accounting and P&L review | data_reconciliation | 54 | 2.26 | 0.6 | $51 | $644 | [checklist](artifacts/P22-monthly-accounting-and-p-l-review.md) |
-| 10 | Monthly gas nominations | change_request | 77 | 3.49 | 0.5 | $42 | $686 |  |
-| 11 | System access requests and credentials | system_access | 71 | 3.06 | 0.5 | $42 | $728 |  |
-| 12 | Daily credit report distribution | recurring_report | 25 | 2.12 | 0.5 | $42 | $770 |  |
-| 13 | Moving deals between trading books | change_request | 66 | 2.84 | 0.4 | $34 | $804 |  |
-| 14 | Daily P&L and position reporting | recurring_report | 44 | 1.66 | 0.4 | $34 | $838 |  |
-| 15 | Month-end close and survey collection | recurring_report | 42 | 1.57 | 0.4 | $34 | $872 |  |
-| 16 | Meeting and training scheduling | scheduling | 91 | 3.49 | 0.3 | $26 | $898 |  |
-| 17 | Deal price and rate change requests | change_request | 52 | 2.02 | 0.3 | $26 | $924 |  |
-| 18 | New trading book setup and access | change_request | 47 | 2.04 | 0.3 | $26 | $950 |  |
-| 19 | Market and system notice distribution | notice_distribution | 67 | 2.65 | 0.2 | $17 | $967 |  |
-| 20 | Expense and HR approvals | approval | 63 | 2.52 | 0.2 | $17 | $984 |  |
-| 21 | Counterparty name and data changes | change_request | 29 | 1.07 | 0.2 | $17 | $1,001 |  |
-| 22 | Book officialization and position checks | data_reconciliation | 19 | 0.86 | 0.2 | $17 | $1,018 |  |
-| 23 | Absence and shift coverage | scheduling | 42 | 1.59 | 0.1 | $8 | $1,026 |  |
-| 24 | Pipeline maintenance and meter shut-in notices | notice_distribution | 38 | 1.43 | 0.1 | $8 | $1,034 |  |
-| 25 | Daily position and short-long notices | notice_distribution | 23 | 2.17 | 0.1 | $8 | $1,042 |  |
+| 1 | Daily credit report distribution | recurring_report | 46 | 15.33 | 3.6 | $306 | $306 | [sop](artifacts/P01-daily-credit-report-distribution.md) |
+| 2 | Moving deals to bankruptcy books | change_request | 22 | 14.67 | 2.2 | $187 | $493 | [template](artifacts/P03-moving-deals-to-bankruptcy-books.md) |
+| 3 | Congestion revenue reporting and reconciliation | data_reconciliation | 20 | 4.76 | 1.2 | $102 | $595 | [template](artifacts/P09-congestion-revenue-reporting-and-reconciliation.md) |
+| 4 | Meter flow without deal investigation | data_reconciliation | 55 | 2.44 | 0.6 | $51 | $646 | [template](artifacts/P05-meter-flow-without-deal-investigation.md) |
+| 5 | Weekly California capacity reporting | recurring_report | 13 | 2.71 | 0.6 | $51 | $697 | [sop](artifacts/P06-weekly-california-capacity-reporting.md) |
+| 6 | Deal corrections in Sitara | change_request | 72 | 3.03 | 0.5 | $42 | $739 |  |
+| 7 | Expired deal extensions for metered flow | change_request | 66 | 3.44 | 0.5 | $42 | $781 |  |
+| 8 | Monthly volume reconciliation with pipelines | data_reconciliation | 57 | 2.11 | 0.5 | $42 | $823 |  |
+| 9 | Deal pricing and invoice verification | data_reconciliation | 43 | 2.02 | 0.5 | $42 | $865 |  |
+| 10 | Credit and risk book officialization | recurring_report | 13 | 2.06 | 0.5 | $42 | $907 |  |
+| 11 | Trading book and system access setup | system_access | 59 | 2.54 | 0.4 | $34 | $941 |  |
+| 12 | Daily gas nomination submissions | change_request | 58 | 2.81 | 0.4 | $34 | $975 |  |
+| 13 | Moving deals between books | change_request | 31 | 1.81 | 0.3 | $26 | $1,001 |  |
+| 14 | Unallocated gas write-off approvals | approval | 24 | 5.0 | 0.3 | $26 | $1,027 |  |
+| 15 | Monthly hours and activity surveys | recurring_report | 21 | 1.22 | 0.3 | $26 | $1,053 |  |
+| 16 | Meeting and training scheduling | scheduling | 74 | 2.85 | 0.2 | $17 | $1,070 |  |
+| 17 | System and market outage notices | notice_distribution | 71 | 2.67 | 0.2 | $17 | $1,087 |  |
+| 18 | Performance review and HR administration | follow_up | 38 | 1.65 | 0.2 | $17 | $1,104 |  |
+| 19 | Contract amendments and terminations | contract_admin | 29 | 1.18 | 0.2 | $17 | $1,121 |  |
+| 20 | Deal setup requests for new flow | change_request | 28 | 1.21 | 0.2 | $17 | $1,138 |  |
+| 21 | Market and energy report distribution | recurring_report | 20 | 0.76 | 0.2 | $17 | $1,155 |  |
+| 22 | Monthly natural gas P&L reporting | recurring_report | 15 | 0.81 | 0.2 | $17 | $1,172 |  |
+| 23 | Unaccounted gas investigation | data_reconciliation | 14 | 0.62 | 0.2 | $17 | $1,189 |  |
+| 24 | Bridgeback and feedback error correction | data_reconciliation | 13 | 0.63 | 0.2 | $17 | $1,206 |  |
+| 25 | Staff coverage and shift scheduling | scheduling | 31 | 1.14 | 0.1 | $8 | $1,214 |  |
+| 26 | Monthly counterparty position and volume reports | recurring_report | 9 | 0.36 | 0.1 | $8 | $1,222 |  |
+| 27 | Prior month adjustment review | follow_up | 7 | 0.88 | 0.1 | $8 | $1,230 |  |
 
-## 1. California capacity and market reports
+## 1. Daily credit report distribution
 
-Analysts publish weekly California capacity reports and daily western energy and power market reports to the desk. Traders and managers receive them by email.
+Credit staff send the daily counterparty credit report to trading desks and books. Recipients are traders and book administrators.
 
-- Automation: Automate report generation and send through a managed distribution list with list-maintenance self-service.
-- Estimate: 27 dated messages / 5.9 months = 4.58/month; x 20 min x 0.7 / 60 = 1.1 h/month; x $85 = $94/month
-- Seen 2001-09-21 to 2002-03-22 in 7 calendar months; 0 undated messages
-- People: michelle.lokay@enron.com (16), jill.chatterton@enron.com (7), brian.redmond@enron.com (1), craig.buehler@enron.com (1), theresa.villeggiante@enron.com (1)
+- Automation: Schedule the credit report to generate and email automatically to a managed distribution list.
+- Estimate: 46 dated messages / 3.0 months = 15.33/month; x 20 min x 0.7 / 60 = 3.6 h/month; x $85 = $306/month
+- Seen 2001-02-05 to 2001-05-09 in 4 calendar months; 0 undated messages
+- People: darron.giron@enron.com (46)
 - Stalls: 2 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
 
 Evidence:
 
-- `corpus/farmer-d/logistics/56.` (Fri, 21 Sep 2001 13:27:20 -0700 (PDT)): "I have asked Troy Denetsosie to be responsible for compiling and updating a detailed supply, market and infrastructure analysis of Texas."
-- `corpus/lokay-m/inbox/10.` (Fri, 26 Oct 2001 07:22:26 -0700 (PDT)): "Transwestern's average deliveries to California were 945 MMBtu/d (87%), with San Juan lateral throughput at 865 MMBtu/d."
-- `corpus/lokay-m/inbox/32.` (Fri, 22 Mar 2002 07:22:48 -0800 (PST)): "Transwestern's average deliveries to California were 884 MMBtu/d (81%), with San Juan lateral throughput at 773 MMBtu/d."
-- `corpus/lokay-m/inbox/72.` (Tue, 27 Nov 2001 14:51:07 -0800 (PST)): "* EOL Agreements and Agreements with day-to-day terms are not included on this list..."
-- `corpus/lokay-m/sent_items/18.` (Fri, 14 Dec 2001 11:37:51 -0800 (PST)): "Transwestern's average deliveries to California were 1122 MMBtu/d (103%), with San Juan lateral throughput at 844 MMBtu/d."
-- `corpus/lokay-m/sent_items/30.` (Thu, 24 Jan 2002 07:22:04 -0800 (PST)): "Transwestern's average deliveries to California were 933 MMBtu/d (86%), with San Juan lateral throughput at 864 MMBtu/d."
-- `corpus/lokay-m/sent_items/40.` (Fri, 18 Jan 2002 12:02:50 -0800 (PST)): "Transwestern's average deliveries to California were 854 MMBtu/d (78%), with San Juan lateral throughput at 844 MMBtu/d."
-- `corpus/lokay-m/sent_items/46.` (Fri, 11 Jan 2002 09:02:07 -0800 (PST)): "Sorry, the effective date for this new report is 01/07-01/11."
-- ... 20 more in out/data.json and on the dashboard
+- `corpus/giron-d/sent/10.` (Wed, 9 May 2001 06:37:00 -0700 (PDT)): "Credit Report--5/9/01"
+- `corpus/giron-d/sent/11.` (Wed, 9 May 2001 06:37:00 -0700 (PDT)): "Credit Report--5/8/01"
+- `corpus/giron-d/sent/16.` (Fri, 4 May 2001 03:17:00 -0700 (PDT)): "Credit Report--5/4/01"
+- `corpus/giron-d/sent/19.` (Fri, 4 May 2001 01:22:00 -0700 (PDT)): "Credit Report--5/3/01"
+- `corpus/giron-d/sent/24.` (Wed, 2 May 2001 02:41:00 -0700 (PDT)): "Subject: Credit Report--5/2/01"
+- `corpus/giron-d/sent/31.` (Mon, 30 Apr 2001 04:35:00 -0700 (PDT)): "Subject: Credit Report--4/30/01"
+- `corpus/giron-d/sent/67.` (Mon, 16 Apr 2001 02:27:00 -0700 (PDT)): "Subject: Credit Report--4/13/01"
+- `corpus/giron-d/sent/70.` (Thu, 12 Apr 2001 03:02:00 -0700 (PDT)): "Subject: Credit Report--4/12/01"
+- ... 38 more in out/data.json and on the dashboard
 
-## 2. Pipeline volume and imbalance reconciliation
+## 2. Moving deals to bankruptcy books
 
-Schedulers reconcile monthly volumes, imbalances and nominations with pipelines and counterparties. They investigate flow versus nomination differences and settle imbalances.
+Traders and credit staff ask for deals with terminated or bankrupt counterparties to be moved into bankruptcy books. Back-office staff move the deals and confirm.
 
-- Automation: Load pipeline statements automatically and flag variances against nominations and deals for review.
-- Estimate: 109 dated messages / 27.2 months = 4.01/month; x 30 min x 0.5 / 60 = 1.0 h/month; x $85 = $85/month
-- Seen 1999-12-14 to 2002-03-20 in 27 calendar months; 1 undated messages
-- People: michelle.lokay@enron.com (11), aimee.lannou@enron.com (9), mary.poorman@enron.com (7), kimberly.vaughn@enron.com (7), bill.williams@enron.com (6)
-- Stalls: 56 quotes show waiting, chasing or rework; 24 reply gaps in these threads, median 15.5 h, 9 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/14.` (Fri, 30 Nov 2001 05:18:13 -0800 (PST)): "However, there is only 1,195,754 MMBTU on report 006 in Unify (for contracts 96018371, 96014189, and 96019236)."
-- `corpus/farmer-d/logistics/21.` (Thu, 8 Nov 2001 15:19:34 -0800 (PST)): "Because the payback was done for October 2001, we can't do it in POPS so we will have to make manual entries to clear the imbalance from the books"
-- `corpus/farmer-d/logistics/43.` (Tue, 16 Oct 2001 15:30:34 -0700 (PDT)): "I am missing the following meters:"
-- `corpus/farmer-d/logistics/45.` (Mon, 15 Oct 2001 12:26:49 -0700 (PDT)): "Lobo wants to pay this gas back on Wednesday."
-- `corpus/farmer-d/logistics/46.` (Mon, 15 Oct 2001 11:48:54 -0700 (PDT)): "Please respond to this email if you all agree with this date."
-- `corpus/farmer-d/logistics/60.` (Wed, 12 Sep 2001 07:15:14 -0700 (PDT)): "I need another deal ticket."
-- `corpus/farmer-d/logistics/62.` (Mon, 10 Sep 2001 11:08:59 -0700 (PDT)): "This is the e-mail that we sent to you on the 27th of August."
-- `corpus/farmer-d/logistics/78.` (Tue, 14 Aug 2001 11:18:43 -0700 (PDT)): "Did your information conflict with Jill's--she shows 30,000 for that day"
-- ... 105 more in out/data.json and on the dashboard
-
-## 3. Allocation error and meter correction
-
-Schedulers fix feedback and bridgeback errors and correct meter allocations on deals. They also zero volumes and adjust meter assignments.
-
-- Automation: Surface allocation errors in a single queue with suggested corrections that can be applied in one step.
-- Estimate: 95 dated messages / 24.0 months = 3.96/month; x 30 min x 0.5 / 60 = 1.0 h/month; x $85 = $85/month
-- Seen 1999-12-14 to 2001-12-14 in 22 calendar months; 0 undated messages
-- People: charlotte.hawkins@enron.com (7), jackie.young@enron.com (7), mary.poorman@enron.com (6), mark.mccoy@enron.com (5), aimee.lannou@enron.com (5)
-- Stalls: 56 quotes show waiting, chasing or rework; 28 reply gaps in these threads, median 19.6 h, 10 over 48 h
+- Automation: Script bulk deal moves from a counterparty list with automatic confirmation of completion.
+- Estimate: 22 dated messages / 1.5 months = 14.67/month; x 15 min x 0.6 / 60 = 2.2 h/month; x $85 = $187/month
+- Seen 2001-12-14 to 2002-01-31 in 2 calendar months; 0 undated messages
+- People: m..love@enron.com (6), stacey.richardson@enron.com (6), scott.palmer@enron.com (3), cyndie.balfour-flanagan@enron.com (2), cecilia.cheung@enron.com (2)
+- Stalls: 5 quotes show waiting, chasing or rework; 8 reply gaps in these threads, median 10.1 h, 0 over 48 h
 
 Evidence:
 
-- `corpus/farmer-d/logistics/1.` (Fri, 14 Dec 2001 08:11:23 -0800 (PST)): "Here is a list of the 66 physical deals that were zeroed out from December 15 onwards las night."
-- `corpus/farmer-d/logistics/4.` (Thu, 13 Dec 2001 15:10:30 -0800 (PST)): "Let's not assume what impact this will have. Even though it is better to zero out deals we(VM) wouldn't want to go in and zero out 2000 deals."
-- `corpus/farmer-d/logistics/5.` (Thu, 13 Dec 2001 14:29:25 -0800 (PST)): "If a deal is killed it poses a problem for us in Unify if there are any paths associated with the deal; therefore, we request the deals be zeroed out."
-- `corpus/farmer-d/logistics/6.` (Thu, 13 Dec 2001 14:22:01 -0800 (PST)): "I talked to Matt, we'll zero these deals out as opposed to killing them."
-- `corpus/farmer-d/logistics/18.` (Tue, 20 Nov 2001 13:16:41 -0800 (PST)): "I am down to the last few error messages on the EPGT Quick Response and also looking into the external pool for WH034 in Unify."
-- `corpus/farmer-d/logistics/39.` (Tue, 23 Oct 2001 08:00:20 -0700 (PDT)): "As you may recall, this meter needs to be set up for May 2001 just as it was for April 2001."
-- `corpus/farmer-d/logistics/59.` (Fri, 14 Sep 2001 11:19:31 -0700 (PDT)): "Have you had a chance to look at this yet?"
-- `corpus/farmer-d/logistics/63.` (Fri, 7 Sep 2001 14:41:12 -0700 (PDT)): "This deal expired 12/31/00, and the late pathing has caused a bridgeback error for January and February 2001."
-- ... 90 more in out/data.json and on the dashboard
-
-## 4. Invoice and price verification
-
-Settlements verify prices and volumes on invoices against deal tickets and correct them in the deal system. Disputes with counterparties are resolved.
-
-- Automation: Automatically compare invoice lines to deal tickets and flag price or volume mismatches.
-- Estimate: 96 dated messages / 26.7 months = 3.6/month; x 30 min x 0.5 / 60 = 0.9 h/month; x $85 = $76/month
-- Seen 1999-12-14 to 2002-03-05 in 24 calendar months; 0 undated messages
-- People: darron.giron@enron.com (26), megan.parker@enron.com (9), katherine.herrera@enron.com (7), julie.meyers@enron.com (5), bill.williams@enron.com (5)
-- Stalls: 75 quotes show waiting, chasing or rework; 14 reply gaps in these threads, median 38.5 h, 7 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/28.` (Wed, 31 Oct 2001 12:50:34 -0800 (PST)): "As I mentioned to you yesterday, it still looks like the volumes for gas delivered to TX GLO do not have Linda Robert's origination fee deducted."
-- `corpus/farmer-d/logistics/29.` (Wed, 31 Oct 2001 11:51:29 -0800 (PST)): "I received an invoice from Four Square Gas Company today for May 2001 gas that was never paid."
-- `corpus/farmer-d/logistics/41.` (Thu, 18 Oct 2001 14:49:47 -0700 (PDT)): "Currently, the August invoices have not been paid."
-- `corpus/farmer-d/logistics/67.` (Tue, 4 Sep 2001 12:13:24 -0700 (PDT)): "ENA was invoiced by Coral Energy for two deals on Tejas for June 2001 that I do not see in the system."
-- `corpus/farmer-d/logistics/72.` (Tue, 21 Aug 2001 06:42:09 -0700 (PDT)): "We are not able to find out July deal for TGLO in the system."
-- `corpus/farmer-d/logistics/74.` (Fri, 17 Aug 2001 12:54:45 -0700 (PDT)): "For June, I need a couple of things changed in Sitara:"
-- `corpus/farmer-d/logistics/74.` (Fri, 17 Aug 2001 12:54:45 -0700 (PDT)): "Please notify me when these changes have been made. Thanks!"
-- `corpus/farmer-d/logistics/91.` (Fri, 27 Jul 2001 06:47:06 -0700 (PDT)): "For deal 551414, we have tiered pricing for days 13-16. The first 20,000 at $8.71"
-- ... 94 more in out/data.json and on the dashboard
-
-## 5. Congestion and ISO settlement reporting
-
-Staff reconcile and report congestion revenue and ancillary settlements with the ISO.
-
-- Automation: Automatic ingestion of ISO settlement data into reports.
-- Estimate: 25 dated messages / 7.2 months = 3.47/month; x 30 min x 0.5 / 60 = 0.9 h/month; x $85 = $76/month
-- Seen 2001-07-02 to 2002-02-06 in 7 calendar months; 0 undated messages
-- People: bill.williams@enron.com (24), crcommunications@caiso.com (1)
-- Stalls: 10 quotes show waiting, chasing or rework; 1 reply gaps in these threads, median 0.8 h, 0 over 48 h
-
-Evidence:
-
-- `corpus/williams-w3/inbox/3.` (Wed, 6 Feb 2002 21:03:56 -0800 (PST)): "The attached document contains the CERS January Settlement figures:"
-- `corpus/williams-w3/sent_items/17.` (Fri, 18 Jan 2002 19:30:42 -0800 (PST)): "SPS HAS MANAGED TO OVER SCHEDULE BY 100MW PER HOUR ON PEAK HOURS SUNDAY 1/20 AT PV THEIR EDDY/PV SWAP WITH EPE."
-- `corpus/williams-w3/sent_items/89.` (Thu, 15 Nov 2001 03:44:22 -0800 (PST)): "You should find probably another $60,000 maybe $70,000 at the bottom of the sheet."
-- `corpus/williams-w3/sent_items/96.` (Tue, 13 Nov 2001 19:35:19 -0800 (PST)): "Please use the inc sheet or CAPS to settle in the morning."
-- `corpus/williams-w3/sent_items/117.` (Mon, 5 Nov 2001 15:48:45 -0800 (PST)): "Basically, we were awarded mw's on a congestion management schedule and the published prices did not match our bids."
-- `corpus/williams-w3/sent_items/159.` (Mon, 22 Oct 2001 10:52:45 -0700 (PDT)): "We got awarded cong for hours ending 5,6,7,8,and 23 on the 21st the volumes were 50,100,100,75,and 50 respectively."
-- `corpus/williams-w3/sent_items/159.` (Mon, 22 Oct 2001 10:52:45 -0700 (PDT)): "The CISO is again having difficulties reading our bids. They have been working on this for a week."
-- `corpus/williams-w3/sent_items/169.` (Thu, 18 Oct 2001 12:41:54 -0700 (PDT)): "I am concerned that our bids to relieve congestion were awarded but that the respective dollar value for those bids was incorrect."
-- ... 19 more in out/data.json and on the dashboard
-
-## 6. Deal extensions for unallocated meter flow
-
-Schedulers and settlements ask deal owners to extend expired or missing deals so metered flow can be allocated. These requests clear allocation exceptions and unassigned volumes.
-
-- Automation: Auto-detect meter flow without a valid deal and propose or create extended deal tickets for approval.
-- Estimate: 109 dated messages / 23.9 months = 4.56/month; x 15 min x 0.6 / 60 = 0.7 h/month; x $85 = $59/month
-- Seen 1999-12-15 to 2001-12-11 in 21 calendar months; 0 undated messages
-- People: jackie.young@enron.com (23), aimee.lannou@enron.com (21), mary.poorman@enron.com (14), michael.olsen@enron.com (10), stella.morris@enron.com (6)
-- Stalls: 59 quotes show waiting, chasing or rework; 30 reply gaps in these threads, median 18.9 h, 8 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/12.` (Tue, 11 Dec 2001 06:07:33 -0800 (PST)): "Have the two of you been able to get the deal in for the sale of the Centana storage to AEP?"
-- `corpus/farmer-d/logistics/95.` (Fri, 20 Jul 2001 06:39:52 -0700 (PDT)): "I have not heard back from Mike Olsen on this. Can you extend this deal for me?"
-- `corpus/farmer-d/logistics/112.` (Wed, 20 Jun 2001 13:46:49 -0700 (PDT)): "Has contract expired? Unable to get deal to come across to Unify"
-- `corpus/farmer-d/logistics/114.` (Fri, 15 Jun 2001 09:04:56 -0700 (PDT)): "Deal 70120 has been extended through May 31, 2001."
-- `corpus/farmer-d/logistics/117.` (Thu, 14 Jun 2001 09:43:37 -0700 (PDT)): "I did a search and found no deals for May for this counterparty."
-- `corpus/farmer-d/logistics/121.` (Wed, 30 May 2001 16:35:00 -0700 (PDT)): "I rolled 740208, 740209,740210 and 740235 into June."
-- `corpus/farmer-d/logistics/137.` (Mon, 21 May 2001 08:01:59 -0700 (PDT)): "We had flow of 76 for the month of April but no deal came across in Sitarra."
-- `corpus/farmer-d/logistics/145.` (Tue, 8 May 2001 06:29:32 -0700 (PDT)): "I need deal ticket 745546 extended on both ends."
-- ... 102 more in out/data.json and on the dashboard
-
-## 7. Contract and ticket setup
-
-Contract administrators create spot deal tickets, transport usage tickets, meter contracts and accounting arrangements, and route contract amendments for signature.
-
-- Automation: Template-driven ticket creation and e-signature routing.
-- Estimate: 92 dated messages / 26.0 months = 3.54/month; x 30 min x 0.4 / 60 = 0.7 h/month; x $85 = $59/month
-- Seen 1999-12-22 to 2002-02-20 in 23 calendar months; 0 undated messages
-- People: michelle.lokay@enron.com (9), bill.williams@enron.com (9), mary.poorman@enron.com (7), aimee.lannou@enron.com (5), jackie.young@enron.com (4)
-- Stalls: 28 quotes show waiting, chasing or rework; 25 reply gaps in these threads, median 19.3 h, 8 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/11.` (Tue, 11 Dec 2001 06:09:08 -0800 (PST)): "As soon as someone from global counterparties gets here I am going to have them activate the old contracts so that Mike can finish pathing."
-- `corpus/farmer-d/logistics/14.` (Fri, 30 Nov 2001 05:18:13 -0800 (PST)): "I need a deal entered into Sitra and pathed for the sale of the Centana Storage to AEP."
-- `corpus/farmer-d/logistics/154.` (Fri, 27 Apr 2001 13:45:39 -0700 (PDT)): "Per Butch Cheatham's request, I am sending you the following documents:"
-- `corpus/farmer-d/logistics/155.` (Fri, 27 Apr 2001 11:28:11 -0700 (PDT)): "We want to keep these transport contracts with ENA."
-- `corpus/farmer-d/logistics/157.` (Fri, 27 Apr 2001 07:55:32 -0700 (PDT)): "I have created the following tickets to account for the physical and economic impact of the ENA Texas PLE00004 agreement"
-- `corpus/farmer-d/logistics/165.` (Tue, 24 Apr 2001 08:54:42 -0700 (PDT)): "Please add a deal in March for 17, 18, & 19th for 5,000 a day at HSC GD -.03"
-- `corpus/farmer-d/logistics/191.` (Thu, 5 Apr 2001 17:06:00 -0700 (PDT)): "Tom and I spoke with Clem about the most correct way to reflect the physical and determined that a Transport Usage ticket needed to be put into place"
-- `corpus/farmer-d/logistics/199.` (Fri, 30 Mar 2001 19:12:00 -0800 (PST)): "Please add a spot sale for Feb 21 at $5.16 for 5K."
-- ... 94 more in out/data.json and on the dashboard
-
-## 8. Unaccounted gas write-off approvals
-
-Schedulers request approval to write off unaccounted-for or unallocated gas volumes and reconcile remaining meter variances. Managers approve and the volumes are reallocated.
-
-- Automation: Create a write-off workflow that lists unresolved volumes, routes approval and posts the adjustment automatically.
-- Estimate: 40 dated messages / 15.4 months = 2.6/month; x 30 min x 0.5 / 60 = 0.7 h/month; x $85 = $59/month
-- Seen 1999-12-16 to 2001-03-28 in 13 calendar months; 0 undated messages
-- People: clem.cernosek@enron.com (20), stella.morris@enron.com (2), aimee.lannou@enron.com (2), rita.wynne@enron.com (2), becky.pitre@enron.com (2)
-- Stalls: 9 quotes show waiting, chasing or rework; 7 reply gaps in these threads, median 20.6 h, 2 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/203.` (Wed, 28 Mar 2001 22:05:00 -0800 (PST)): "I put a file in your folder. Hope it helps with the UA4."
-- `corpus/farmer-d/logistics/595.` (Thu, 16 Dec 1999 10:04:00 -0800 (PST)): "Daren - I need your help in resolving this issue."
-- `corpus/farmer-d/logistics/669.` (Tue, 11 Jan 2000 01:36:00 -0800 (PST)): "We are currently working to clear some UA4 issues for 1998. I am looking"
-- `corpus/farmer-d/logistics/670.` (Tue, 11 Jan 2000 04:54:00 -0800 (PST)): "The above meter is non-allocatable and was off system, actuals at meter #8693."
-- `corpus/farmer-d/logistics/910.` (Wed, 15 Mar 2000 11:50:00 -0800 (PST)): "work as a team, on production months where the UA4 number per our accounting systems is considerably larger in comparison to"
-- `corpus/farmer-d/logistics/917.` (Mon, 20 Mar 2000 01:00:00 -0800 (PST)): "As of Thursday night's P &L calc., unaccounted for March 2000 on Texas was a little over 400,000 mmbtus."
-- `corpus/farmer-d/logistics/1009.` (Mon, 3 Apr 2000 10:10:00 -0700 (PDT)): "The above mentioned meter is on stranger's for the entire month of Jan."
-- `corpus/farmer-d/logistics/1133.` (Tue, 23 May 2000 02:36:00 -0700 (PDT)): "I entered these cuts in the estimate column in MOPS for both Oasis/HPL &"
-- ... 32 more in out/data.json and on the dashboard
-
-## 9. Monthly accounting and P&L review
-
-Accounting and analysts review monthly prior-month adjustments, ledger entries and variances and send curve validations.
-
-- Automation: Automated variance reports highlighting changes for review.
-- Estimate: 54 dated messages / 23.9 months = 2.26/month; x 30 min x 0.5 / 60 = 0.6 h/month; x $85 = $51/month
-- Seen 2000-02-07 to 2002-02-04 in 18 calendar months; 0 undated messages
-- People: darron.giron@enron.com (26), bill.williams@enron.com (9), lisa.cousino@enron.com (5), richard.tomaski@enron.com (3), david.baumbach@enron.com (2)
-- Stalls: 26 quotes show waiting, chasing or rework; 4 reply gaps in these threads, median 2.5 h, 1 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/757.` (Mon, 7 Feb 2000 00:34:00 -0800 (PST)): "I will review January Industrial activity {alloc., links/buybacks, ect.} by"
-- `corpus/farmer-d/logistics/825.` (Tue, 22 Feb 2000 06:53:00 -0800 (PST)): "please forward a copy of your RC report to me as soon as possible so that I can work with Brian Heinrich"
-- `corpus/farmer-d/logistics/836.` (Thu, 24 Feb 2000 05:13:00 -0800 (PST)): "Please check your January 2000 RC report and make sure you were properly charged for"
-- `corpus/farmer-d/logistics/863.` (Wed, 1 Mar 2000 11:08:00 -0800 (PST)): "Please review the attached files for January and February to ensure that the proper RC was and"
-- `corpus/farmer-d/logistics/864.` (Wed, 1 Mar 2000 11:25:00 -0800 (PST)): "If you receive a charge in error on your RC report, please let me know immediately"
-- `corpus/farmer-d/logistics/868.` (Thu, 2 Mar 2000 09:41:00 -0800 (PST)): "a list of Sitara deals that had volume variances or where one side (purchase/sale) did not get accrued for the FEB 2000 accrual"
-- `corpus/farmer-d/logistics/877.` (Fri, 3 Mar 2000 09:05:00 -0800 (PST)): "We are required to clear intercompany variances by the end of the month, so it would help if you could research this"
-- `corpus/farmer-d/logistics/1017.` (Wed, 5 Apr 2000 08:53:00 -0700 (PDT)): "Attached are your preliminary March ledgers. Please review and have any"
-- ... 49 more in out/data.json and on the dashboard
-
-## 10. Monthly gas nominations
-
-Customers, producers and plants send monthly or daily nomination volumes and revisions. Schedulers enter them in the system and submit to pipelines.
-
-- Automation: Accept nominations through a structured form or email parser that loads them into the nomination system.
-- Estimate: 76 dated messages / 21.8 months = 3.49/month; x 15 min x 0.6 / 60 = 0.5 h/month; x $85 = $42/month
-- Seen 1999-12-15 to 2001-10-10 in 19 calendar months; 1 undated messages
-- People: susan.trevino@enron.com (9), ami.chokshi@enron.com (9), michael.mitcham@enron.com (7), lee.papayoti@enron.com (7), rickya@calpine.com (6)
-- Stalls: 14 quotes show waiting, chasing or rework; 10 reply gaps in these threads, median 16.6 h, 3 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/52.` (Wed, 3 Oct 2001 11:28:49 -0700 (PDT)): "I have the following outstanding issue with TXU:"
-- `corpus/farmer-d/logistics/53.` (Wed, 3 Oct 2001 10:48:04 -0700 (PDT)): "A path is needed on Delivery 17054701 for 19087mmbtus with the Receipt point 175054701."
-- `corpus/farmer-d/logistics/131.` (Wed, 23 May 2001 14:17:07 -0700 (PDT)): "Could we please make the appropriate nomination change and also let me know how we plan to price the buyback."
-- `corpus/farmer-d/logistics/144.` (Tue, 8 May 2001 11:50:38 -0700 (PDT)): "Equistar will be bringing the Syngas plant back up effective May 10."
-- `corpus/farmer-d/logistics/146.` (Mon, 7 May 2001 14:03:06 -0700 (PDT)): "For scheduling purposes, we will show a receipt from HPL (transportation"
-- `corpus/farmer-d/logistics/152.` (Mon, 30 Apr 2001 12:28:14 -0700 (PDT)): "Can you give me deal numbers so I can confirm it."
-- `corpus/farmer-d/logistics/170.` (Thu, 19 Apr 2001 12:30:51 -0700 (PDT)): "We need to update our forward position and our nomination by 4,000/day to stay in balance to entitlements."
-- `corpus/farmer-d/logistics/586.` (Wed, 15 Dec 1999 00:40:00 -0800 (PST)): "As we discussed, this change was missed but was discussed with you"
-- ... 73 more in out/data.json and on the dashboard
-
-## 11. System access requests and credentials
-
-Employees and managers request system access, accounts and password resets, routed for approval to IT or security.
-
-- Automation: Self-service access portal with automated approval routing and password reset.
-- Estimate: 71 dated messages / 23.2 months = 3.06/month; x 20 min x 0.5 / 60 = 0.5 h/month; x $85 = $42/month
-- Seen 2000-03-03 to 2002-02-06 in 18 calendar months; 0 undated messages
-- People: bill.williams@enron.com (22), darron.giron@enron.com (13), david.steiner@enron.com (3), arsystem@mailman.enron.com (2), david.oxley@enron.com (2)
-- Stalls: 20 quotes show waiting, chasing or rework; 6 reply gaps in these threads, median 0.8 h, 1 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/20.` (Mon, 12 Nov 2001 09:43:23 -0800 (PST)): "Please ask your schedulers to e-mail me which pipelines still maintain the ability to do Nominations via a dial up connection to their EBB"
-- `corpus/farmer-d/logistics/66.` (Thu, 6 Sep 2001 12:42:06 -0700 (PDT)): "Your order (see below) has been assigned to Garza-TraderDeployments Tommy."
-- `corpus/farmer-d/logistics/65.` (Fri, 7 Sep 2001 07:56:50 -0700 (PDT)): "Can you provide me with the following information so I can start imaging your pc:"
-- `corpus/farmer-d/logistics/87.` (Tue, 31 Jul 2001 05:56:31 -0700 (PDT)): "You have received this email because you are listed as a data approver. Please click"
-- `corpus/farmer-d/logistics/202.` (Thu, 29 Mar 2001 17:18:00 -0800 (PST)): "Oasis will be doing away with the temporary passwords for their on-line nom & confirm system effective 4/1/01"
-- `corpus/farmer-d/logistics/870.` (Fri, 3 Mar 2000 00:54:00 -0800 (PST)): "Please give her access to a recorded line."
-- `corpus/farmer-d/logistics/1339.` (Wed, 16 Aug 2000 03:08:00 -0700 (PDT)): "Request Type: New Hire-Employee"
-- `corpus/farmer-d/logistics/1361.` (Wed, 23 Aug 2000 11:34:00 -0700 (PDT)): "Additional Information for Security Resource Request DJFR-4NGPA6 has been provided by Security."
-- ... 65 more in out/data.json and on the dashboard
-
-## 12. Daily credit report distribution
-
-The credit group sends the daily counterparty credit report to traders and managers. Recipients forward it to others as needed.
-
-- Automation: Schedule the report to be generated and emailed automatically to a maintained distribution list.
-- Estimate: 25 dated messages / 11.8 months = 2.12/month; x 20 min x 0.7 / 60 = 0.5 h/month; x $85 = $42/month
-- Seen 2001-02-05 to 2002-02-01 in 6 calendar months; 0 undated messages
-- People: darron.giron@enron.com (22), bill.williams@enron.com (2), elena.chilkina@enron.com (1)
-- Stalls: 2 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
-
-Evidence:
-
-- `corpus/giron-d/inbox/35.` (Fri, 1 Feb 2002 09:35:48 -0800 (PST)): "we will need Risk and Credit Aggregation to pull the same Post IDs in order to have counterparties $ exposure to reconcile."
-- `corpus/giron-d/sent/11.` (Wed, 9 May 2001 06:37:00 -0700 (PDT)): "From: Veronica Espinoza/ENRON@enronXgate on 05/08/2001 06:10 PM"
-- `corpus/giron-d/sent/24.` (Wed, 2 May 2001 02:41:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 05/02/2001"
-- `corpus/giron-d/sent/28.` (Tue, 1 May 2001 03:53:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 05/01/2001"
-- `corpus/giron-d/sent/31.` (Mon, 30 Apr 2001 04:35:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 04/30/2001"
-- `corpus/giron-d/sent/33.` (Mon, 30 Apr 2001 01:37:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 04/30/2001"
-- `corpus/giron-d/sent/39.` (Thu, 26 Apr 2001 04:03:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 04/26/2001"
-- `corpus/giron-d/sent/41.` (Wed, 25 Apr 2001 02:55:00 -0700 (PDT)): "Forwarded by Darron C Giron/HOU/ECT on 04/25/2001"
-- ... 17 more in out/data.json and on the dashboard
-
-## 13. Moving deals between trading books
-
-Credit, settlements and traders ask book administrators to move, flip or rebook deals between books, including bankruptcy books and settlement books. Counterparty-driven rebooking is tracked until done.
-
-- Automation: Provide a request form with bulk book-move tooling and an automatic status tracker for rebooking requests.
-- Estimate: 66 dated messages / 23.2 months = 2.84/month; x 15 min x 0.6 / 60 = 0.4 h/month; x $85 = $34/month
-- Seen 2000-02-24 to 2002-01-31 in 15 calendar months; 0 undated messages
-- People: darron.giron@enron.com (35), m..love@enron.com (8), stacey.richardson@enron.com (6), bill.williams@enron.com (5), scott.palmer@enron.com (3)
-- Stalls: 16 quotes show waiting, chasing or rework; 8 reply gaps in these threads, median 9.6 h, 1 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/2.` (Fri, 14 Dec 2001 07:59:41 -0800 (PST)): "Here are some more deals to move into the bankruptcy books."
 - `corpus/farmer-d/logistics/3.` (Fri, 14 Dec 2001 07:41:29 -0800 (PST)): "More deals that will be moved to the Bankruptcy book in TAGG and zeroed out 12/01 forward in Sitara."
-- `corpus/farmer-d/logistics/175.` (Tue, 17 Apr 2001 08:19:44 -0700 (PDT)): "Please confirm that it is the Crude Swap and rebook as necessary."
-- `corpus/farmer-d/logistics/840.` (Thu, 24 Feb 2000 07:10:00 -0800 (PST)): "The CES transactions that are current on this pipe should be"
-- `corpus/farmer-d/logistics/977.` (Tue, 28 Mar 2000 03:15:00 -0800 (PST)): "This transaction has not been scheduled correctly."
-- `corpus/giron-d/inbox/39.` (Thu, 31 Jan 2002 08:16:32 -0800 (PST)): "Attached is the list of counterparties we need moved today."
+- `corpus/farmer-d/logistics/3.` (Fri, 14 Dec 2001 07:41:29 -0800 (PST)): "Here are more deals that need to be moved into the bankruptcy books as a result of our contracts auto-terminating."
+- `corpus/farmer-d/logistics/2.` (Fri, 14 Dec 2001 07:59:41 -0800 (PST)): "Here are some more deals to move into the bankruptcy books. I will be out of the office tomorrow"
 - `corpus/giron-d/inbox/42.` (Thu, 31 Jan 2002 06:51:39 -0800 (PST)): "can you tell me why EH6453.2 is not on the list? We are moving EH6453.5, in the comments it says it is an unwind of leg 2."
 - `corpus/giron-d/inbox/42.` (Thu, 31 Jan 2002 06:51:39 -0800 (PST)): "Attached are some additional phy gas deals that need to be moved over to the bankruptcy books."
-- ... 63 more in out/data.json and on the dashboard
+- `corpus/giron-d/inbox/46.` (Wed, 30 Jan 2002 14:30:52 -0800 (PST)): "Attached are some additional phy gas deals that need to be moved over to the bankruptcy books."
+- `corpus/giron-d/inbox/55.` (Tue, 29 Jan 2002 07:08:27 -0800 (PST)): "Here are a few more stragglers to move into the bankruptcy books:"
+- `corpus/giron-d/inbox/57.` (Mon, 28 Jan 2002 15:12:58 -0800 (PST)): "Here are a few more stragglers to move into the bankruptcy books:"
+- ... 16 more in out/data.json and on the dashboard
 
-## 14. Daily P&L and position reporting
+## 3. Congestion revenue reporting and reconciliation
 
-Analysts produce and distribute daily and monthly P&L, position and top sheet reports to managers and traders. Managers review and sign off.
+Staff report daily congestion revenue and reconcile settlements with the ISO. Desks receive allocations and variance explanations.
 
-- Automation: Automate report production from the trading system and route sign-off electronically.
-- Estimate: 44 dated messages / 26.5 months = 1.66/month; x 20 min x 0.7 / 60 = 0.4 h/month; x $85 = $34/month
-- Seen 2000-01-05 to 2002-03-22 in 21 calendar months; 0 undated messages
-- People: darron.giron@enron.com (21), bill.williams@enron.com (5), scott.palmer@enron.com (2), m..love@enron.com (2), robert.superty@enron.com (1)
-- Stalls: 7 quotes show waiting, chasing or rework; 6 reply gaps in these threads, median 0.8 h, 2 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/8.` (Wed, 12 Dec 2001 08:55:59 -0800 (PST)): "here is the information you requested on where we were as of December 11th."
-- `corpus/farmer-d/logistics/35.` (Tue, 30 Oct 2001 08:16:37 -0800 (PST)): "Attached are the Texas Monthly Budget vs. Actual Comparison Reports for June, July, & August 2001."
-- `corpus/farmer-d/logistics/650.` (Wed, 5 Jan 2000 03:08:00 -0800 (PST)): "PLEASE MAKE SURE THAT YOU FORWARD THIS ON TO WHOM EVER NEEDS IT."
-- `corpus/farmer-d/logistics/852.` (Mon, 28 Feb 2000 06:36:00 -0800 (PST)): "I need you to update this for March. This will need to be"
-- `corpus/farmer-d/logistics/956.` (Fri, 24 Mar 2000 02:54:00 -0800 (PST)): "Final February budget numbers attached."
-- `corpus/farmer-d/logistics/1162.` (Wed, 31 May 2000 08:25:00 -0700 (PDT)): "The first report reflects buys/sells by HPL across all pipes for the entire month of May."
-- `corpus/farmer-d/logistics/1226.` (Wed, 21 Jun 2000 06:43:00 -0700 (PDT)): "this report is used during bidweek to check positions on a particular pipe"
-- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "Please pull your own meters out of this and confirm back to me by close of business Thursday."
-- ... 45 more in out/data.json and on the dashboard
-
-## 15. Month-end close and survey collection
-
-Managers collect monthly hours, activity driver and budget surveys from staff and distribute close schedules.
-
-- Automation: Online survey with automatic reminders and consolidated results.
-- Estimate: 42 dated messages / 26.7 months = 1.57/month; x 20 min x 0.7 / 60 = 0.4 h/month; x $85 = $34/month
-- Seen 1999-12-15 to 2002-03-08 in 19 calendar months; 0 undated messages
-- People: shari.mao@enron.com (9), michelle.lokay@enron.com (5), diane.cook@enron.com (4), darron.giron@enron.com (4), james.scribner@enron.com (3)
-- Stalls: 7 quotes show waiting, chasing or rework; 4 reply gaps in these threads, median 132.4 h, 3 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/55.` (Tue, 25 Sep 2001 06:40:48 -0700 (PDT)): "After discussions with Bryce, Rita and myself, attached is the revised schedule."
-- `corpus/farmer-d/logistics/68.` (Wed, 29 Aug 2001 11:48:25 -0700 (PDT)): "As noted in the table, after Friday, August 31st at 6PM there can be no changes"
-- `corpus/farmer-d/logistics/84.` (Tue, 7 Aug 2001 11:13:38 -0700 (PDT)): "Will you please let know which commercial team you supported and the percentage"
-- `corpus/farmer-d/logistics/589.` (Wed, 15 Dec 1999 01:28:00 -0800 (PST)): "The following is the close schedule for this coming month (year-end.)"
-- `corpus/farmer-d/logistics/700.` (Wed, 19 Jan 2000 09:52:00 -0800 (PST)): "I need each of you to review the 2000 Plan allocations as I submitted them earlier today, and provide an accurate allocation of your RC for 1/00."
-- `corpus/farmer-d/logistics/829.` (Wed, 23 Feb 2000 03:15:00 -0800 (PST)): "please provide me with your monthly calendars showing your vital business days, close, bid-week, etc."
-- `corpus/farmer-d/logistics/856.` (Tue, 29 Feb 2000 05:52:00 -0800 (PST)): "Please fill out the attached activity driver survey"
-- `corpus/farmer-d/logistics/862.` (Wed, 1 Mar 2000 10:54:00 -0800 (PST)): "Please review the attached January Allocation %'s and update accordingly for"
-- ... 34 more in out/data.json and on the dashboard
-
-## 16. Meeting and training scheduling
-
-Assistants and staff schedule and reschedule meetings, training sessions and events, and book rooms.
-
-- Automation: Use shared calendar scheduling with automatic invitations and registration tracking.
-- Estimate: 91 dated messages / 26.1 months = 3.49/month; x 10 min x 0.5 / 60 = 0.3 h/month; x $85 = $26/month
-- Seen 2000-01-19 to 2002-03-25 in 22 calendar months; 0 undated messages
-- People: bill.williams@enron.com (19), darron.giron@enron.com (15), michelle.lokay@enron.com (7), heather.choate@enron.com (5), yvette.connevey@enron.com (3)
-- Stalls: 17 quotes show waiting, chasing or rework; 15 reply gaps in these threads, median 44.5 h, 7 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/80.` (Mon, 13 Aug 2001 11:50:52 -0700 (PDT)): "I will be sending both our customers and employees a confirmation of this weekend's itinerary, today."
-- `corpus/farmer-d/logistics/104.` (Wed, 27 Jun 2001 14:08:49 -0700 (PDT)): "We have still have open slots for the following desks:"
-- `corpus/farmer-d/logistics/699.` (Wed, 19 Jan 2000 09:09:00 -0800 (PST)): "Please plan to attend a meeting Tuesday the 25th from 4 - 5 pm reviewing the"
-- `corpus/farmer-d/logistics/705.` (Fri, 21 Jan 2000 03:45:00 -0800 (PST)): "I will contact everyone for a time to reschedule next week."
-- `corpus/farmer-d/logistics/788.` (Mon, 14 Feb 2000 02:59:00 -0800 (PST)): "we had to reschedule our second meeting that was scheduled for Wednesday 2/16 to Tuesday 2/22 in room 3013."
-- `corpus/farmer-d/logistics/824.` (Tue, 22 Feb 2000 05:42:00 -0800 (PST)): "I would like for these sessions to be separate, only because my group is"
-- `corpus/farmer-d/logistics/841.` (Thu, 24 Feb 2000 08:00:00 -0800 (PST)): "The date and time of the Baxter/Whalley meeting has been changed, please mark"
-- `corpus/farmer-d/logistics/1104.` (Thu, 11 May 2000 04:25:00 -0700 (PDT)): "Please confirm to me ASAP (by end of day, TODAY) that you will be available."
-- ... 84 more in out/data.json and on the dashboard
-
-## 17. Deal price and rate change requests
-
-Traders ask for rate, price and attribute changes on deals in the deal system.
-
-- Automation: Standard change request form with automatic application.
-- Estimate: 52 dated messages / 25.8 months = 2.02/month; x 15 min x 0.6 / 60 = 0.3 h/month; x $85 = $26/month
-- Seen 2000-01-25 to 2002-03-20 in 22 calendar months; 0 undated messages
-- People: darron.giron@enron.com (10), bill.williams@enron.com (9), katherine.herrera@enron.com (3), sherlyn.schumack@enron.com (2), buddy.majorwitz@enron.com (2)
-- Stalls: 30 quotes show waiting, chasing or rework; 8 reply gaps in these threads, median 6.0 h, 2 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/15.` (Tue, 27 Nov 2001 10:54:24 -0800 (PST)): "I need to get some payments finaled by 3pm tomorrow."
-- `corpus/farmer-d/logistics/16.` (Tue, 27 Nov 2001 10:20:53 -0800 (PST)): "Have you had a chance to look at this yet?"
-- `corpus/farmer-d/logistics/22.` (Thu, 8 Nov 2001 12:02:46 -0800 (PST)): "Can you back date deals 83347 and 83905 to start 6/1/99 through 12/31/99 for the Black Marlin meter."
-- `corpus/farmer-d/logistics/31.` (Wed, 31 Oct 2001 09:07:13 -0800 (PST)): "but this deal was subsequently killed (no reason found)."
-- `corpus/farmer-d/logistics/33.` (Tue, 30 Oct 2001 14:25:11 -0800 (PST)): "but this deal was subsequently killed (no reason found)."
-- `corpus/farmer-d/logistics/73.` (Fri, 17 Aug 2001 13:21:48 -0700 (PDT)): "The volume of 50,000 for deal 819594 was a mistake."
-- `corpus/farmer-d/logistics/73.` (Fri, 17 Aug 2001 13:21:48 -0700 (PDT)): "Please notify me when these changes have been made."
-- `corpus/farmer-d/logistics/113.` (Tue, 19 Jun 2001 13:30:29 -0700 (PDT)): "I needed the demand charge for April entered on supply deal 229758."
-- ... 46 more in out/data.json and on the dashboard
-
-## 18. New trading book setup and access
-
-Traders ask book administrators to create trading books and counterparty setups and grant access. Administrators assign traders to books.
-
-- Automation: Single request form that creates books, mappings and access with approval routing.
-- Estimate: 47 dated messages / 23.0 months = 2.04/month; x 15 min x 0.6 / 60 = 0.3 h/month; x $85 = $26/month
-- Seen 2000-03-07 to 2002-02-06 in 16 calendar months; 0 undated messages
-- People: darron.giron@enron.com (30), m..love@enron.com (5), kam.keiser@enron.com (5), david.baumbach@enron.com (2), bob.hall@enron.com (1)
-- Stalls: 4 quotes show waiting, chasing or rework; 4 reply gaps in these threads, median 0.9 h, 1 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/187.` (Tue, 10 Apr 2001 10:08:48 -0700 (PDT)): "Request for New/maintenance of counterparties. Once Web page is developed, procedures will"
-- `corpus/farmer-d/logistics/883.` (Tue, 7 Mar 2000 02:14:00 -0800 (PST)): "Would you have an objection to mapping the East Texas Gas System to the Carthage curve as opposed to the Texoma curve?"
-- `corpus/farmer-d/logistics/1110.` (Mon, 15 May 2000 04:01:00 -0700 (PDT)): "Please re-map HPL Zone 4 from A/S East Beaumont to A/S East Beaumont Offer."
-- `corpus/giron-d/inbox/10.` (Wed, 6 Feb 2002 07:40:55 -0800 (PST)): "I currently granted access to each of you for access to everything."
-- `corpus/giron-d/inbox/43.` (Thu, 31 Jan 2002 06:42:48 -0800 (PST)): "Here is a list of Canadian products that were traded out of our office. I think this is all of them. Please fill out the book and trader name."
-- `corpus/giron-d/inbox/60.` (Mon, 28 Jan 2002 13:24:40 -0800 (PST)): "Per Grigsby, all ten traders have signed on and the products are fixed."
-- `corpus/giron-d/inbox/63.` (Mon, 28 Jan 2002 11:31:29 -0800 (PST)): "Can you confirm with your desk heads that the list of names we have is correct, and then update the product mappings by tomorrow afternoon?"
-- `corpus/giron-d/inbox/70.` (Mon, 28 Jan 2002 06:23:17 -0800 (PST)): "The following books have been created in Netco database today (Canadian P/B/I). Users access have been granted also."
-- ... 39 more in out/data.json and on the dashboard
-
-## 19. Market and system notice distribution
-
-Staff relay ISO, market, pipeline and system outage notices to traders and desks.
-
-- Automation: Subscribe a group list to source notices and auto-forward by category.
-- Estimate: 66 dated messages / 24.9 months = 2.65/month; x 5 min x 0.8 / 60 = 0.2 h/month; x $85 = $17/month
-- Seen 2000-01-11 to 2002-02-07 in 16 calendar months; 1 undated messages
-- People: bill.williams@enron.com (26), crcommunications@caiso.com (8), michelle.lokay@enron.com (3), marketopshourahead@caiso.com (3), brandee.jackson@enron.com (2)
-- Stalls: 7 quotes show waiting, chasing or rework; 7 reply gaps in these threads, median 10.7 h, 2 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/25.` (Fri, 2 Nov 2001 13:06:41 -0800 (PST)): "Purpose: Scheduled @ 2 week interval on 1st and the 3rd Friday of each month."
-- `corpus/farmer-d/logistics/26.` (Fri, 2 Nov 2001 12:46:22 -0800 (PST)): "Purpose: Scheduled @ 2 week interval on 1st and the 3rd Friday of each month."
-- `corpus/farmer-d/logistics/49.` (Thu, 11 Oct 2001 15:40:11 -0700 (PDT)): "Can you please go through and prioritize the list by pipeline name and send that back to me"
-- `corpus/farmer-d/logistics/76.` (Wed, 15 Aug 2001 09:29:32 -0700 (PDT)): "We will be bringing the server down at 6pm. Please make every effort to have your work done by that time."
-- `corpus/farmer-d/logistics/674.` (Tue, 11 Jan 2000 14:15:00 -0800 (PST)): "In order to prepare for the upcoming Sitara Release to production scheduled"
-- `corpus/farmer-d/logistics/943.` (Wed, 22 Mar 2000 05:06:00 -0800 (PST)): "The Methanol Plant went down about 5 a.m. today."
-- `corpus/farmer-d/logistics/1171.` (Sun, 4 Jun 2000 09:26:00 -0700 (PDT)): "Pleas check meters: 6780, 71, 68 for weekend scheduling changes."
-- `corpus/farmer-d/logistics/1513.` (Mon, 13 Nov 2000 09:31:00 -0800 (PST)): "The name of the SCADA server has been changed from ECTHOU_SCADA1 to"
-- ... 59 more in out/data.json and on the dashboard
-
-## 20. Expense and HR approvals
-
-Managers approve expense reports, vacation requests and performance review reviewers, and HR collects review forms and paperwork.
-
-- Automation: Route approvals electronically with status reminders.
-- Estimate: 63 dated messages / 25.0 months = 2.52/month; x 10 min x 0.4 / 60 = 0.2 h/month; x $85 = $17/month
-- Seen 2000-01-06 to 2002-02-05 in 20 calendar months; 0 undated messages
-- People: darron.giron@enron.com (15), bill.williams@enron.com (13), enron_update@concureworkplace.com (7), brenda.herod@enron.com (4), michelle.lokay@enron.com (3)
-- Stalls: 16 quotes show waiting, chasing or rework; 2 reply gaps in these threads, median 0.6 h, 0 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/37.` (Wed, 24 Oct 2001 11:49:30 -0700 (PDT)): "This is now the new policy. Please email justification to me when hiring replacements."
-- `corpus/farmer-d/logistics/57.` (Wed, 19 Sep 2001 16:00:14 -0700 (PDT)): "The following expense report is ready for approval:"
-- `corpus/farmer-d/logistics/656.` (Thu, 6 Jan 2000 02:21:00 -0800 (PST)): "Please notify me if you have any outstanding items that should be expensed. All invoices (mobile, pager, etc.) and travel arrangements"
-- `corpus/farmer-d/logistics/689.` (Mon, 17 Jan 2000 06:17:00 -0800 (PST)): "I received a call from Shannon last Wednesday (1/12), requesting what our"
-- `corpus/farmer-d/logistics/892.` (Wed, 8 Mar 2000 03:06:00 -0800 (PST)): "Please review as soon as you have time and get back to me with any questions or concerns you may have."
-- `corpus/farmer-d/logistics/966.` (Mon, 27 Mar 2000 01:45:00 -0800 (PST)): "Please read the attached and provide Shelley the requested information if you"
-- `corpus/farmer-d/logistics/1102.` (Thu, 11 May 2000 01:55:00 -0700 (PDT)): "How do you get your hands around this?? Are there reports which can help?"
-- `corpus/farmer-d/logistics/1143.` (Wed, 24 May 2000 11:18:00 -0700 (PDT)): "Please submit your June Vacation to me ASAP."
-- ... 56 more in out/data.json and on the dashboard
-
-## 21. Counterparty name and data changes
-
-Staff correct counterparty names and identifiers on deals and notify users of changes.
-
-- Automation: Mass-update counterparty data across systems with automatic notice.
-- Estimate: 29 dated messages / 27.1 months = 1.07/month; x 15 min x 0.6 / 60 = 0.2 h/month; x $85 = $17/month
-- Seen 1999-12-14 to 2002-03-19 in 17 calendar months; 0 undated messages
-- People: darron.giron@enron.com (6), bill.williams@enron.com (4), marilyn.colbert@enron.com (2), mary.poorman@enron.com (2), michelle.lokay@enron.com (2)
-- Stalls: 9 quotes show waiting, chasing or rework; 3 reply gaps in these threads, median 2.0 h, 0 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/15.` (Tue, 27 Nov 2001 10:54:24 -0800 (PST)): "Can you change the counterparty name on deal 93836 to Black Marlin Pipeline Company Inc.?"
-- `corpus/farmer-d/logistics/40.` (Fri, 19 Oct 2001 14:42:26 -0700 (PDT)): "For TXU Gas Distribution, this is a unconsolidated division of TXU Gas Company and all deals booked under TXU Gas Distribution should be confirmed as TXU Gas Company."
-- `corpus/farmer-d/logistics/132.` (Tue, 22 May 2001 14:34:54 -0700 (PDT)): "Deal 709296 should be on ASTRA Power LLC, we have it on ADTRA Resources, Inc."
-- `corpus/farmer-d/logistics/584.` (Tue, 14 Dec 1999 06:36:00 -0800 (PST)): "If you do not agree or have a problem with the DnB number change please"
-- `corpus/farmer-d/logistics/855.` (Tue, 29 Feb 2000 01:00:00 -0800 (PST)): "This is the final list for February 2000 for counterparty name changes and"
-- `corpus/farmer-d/logistics/869.` (Fri, 3 Mar 2000 00:02:00 -0800 (PST)): "Jackie is still having difficulty identifying all the wellhead purchase."
-- `corpus/farmer-d/logistics/900.` (Mon, 13 Mar 2000 03:04:00 -0800 (PST)): "This is the initial merger/name change notice for March 2000."
-- `corpus/farmer-d/logistics/942.` (Wed, 22 Mar 2000 02:33:00 -0800 (PST)): "Someone needs to either correct the deal"
-- ... 21 more in out/data.json and on the dashboard
-
-## 22. Book officialization and position checks
-
-Administrators check nightly that books are officialized and positions reload correctly, listing books for credit.
-
-- Automation: Automated nightly checks with exception alerts.
-- Estimate: 19 dated messages / 22.0 months = 0.86/month; x 30 min x 0.5 / 60 = 0.2 h/month; x $85 = $17/month
-- Seen 2000-01-04 to 2001-11-05 in 9 calendar months; 0 undated messages
-- People: darron.giron@enron.com (16), kenneth.seaman@enron.com (2), bill.williams@enron.com (1)
+- Automation: Load ISO settlement data automatically and produce reconciliation and allocation reports.
+- Estimate: 20 dated messages / 4.2 months = 4.76/month; x 30 min x 0.5 / 60 = 1.2 h/month; x $85 = $102/month
+- Seen 2001-07-10 to 2001-11-15 in 5 calendar months; 0 undated messages
+- People: bill.williams@enron.com (20)
 - Stalls: 7 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
 
 Evidence:
 
-- `corpus/farmer-d/logistics/642.` (Tue, 4 Jan 2000 01:59:00 -0800 (PST)): "meter 1373 has several deals set up and 6 of them are ranked 10. These will not allocate properly as you know."
-- `corpus/farmer-d/logistics/758.` (Mon, 7 Feb 2000 00:46:00 -0800 (PST)): "I am currently going over the February setup in UNIFY to locate current and"
-- `corpus/giron-d/sent/266.` (Fri, 2 Feb 2001 02:51:00 -0800 (PST)): "Please look over the following and call Dawn with any books that need to be deleted from their system."
-- `corpus/giron-d/sent/293.` (Thu, 25 Jan 2001 08:58:00 -0800 (PST)): "Can you provide for your desk all Org Region Codes used on your desk"
-- `corpus/giron-d/sent/309.` (Mon, 22 Jan 2001 01:53:00 -0800 (PST)): "It necessary for you to calc and officialize one last time"
-- `corpus/giron-d/sent/401.` (Mon, 11 Dec 2000 03:00:00 -0800 (PST)): "if a book is no longer used, please officialize it the first day it is no longer used, so credit will pick up 0"
-- `corpus/giron-d/sent/466.` (Wed, 22 Nov 2000 01:24:00 -0800 (PST)): "For Basis, add -BAS to the end of the book name."
-- `corpus/giron-d/sent/502.` (Mon, 13 Nov 2000 05:46:00 -0800 (PST)): "I appologize for the tardiness of this list. I was out of the office last"
+- `corpus/williams-w3/sent_items/89.` (Thu, 15 Nov 2001 03:44:22 -0800 (PST)): "You can find HE 10 through 18 at the bottom of the November Service Sheet."
+- `corpus/williams-w3/sent_items/90.` (Thu, 15 Nov 2001 03:27:50 -0800 (PST)): "We also received congestion revenue for HE 10 through HE 18."
+- `corpus/williams-w3/sent_items/94.` (Tue, 13 Nov 2001 20:04:22 -0800 (PST)): "We have recieved significant amounts of congestion revenue on real-time for 11/13."
+- `corpus/williams-w3/sent_items/96.` (Tue, 13 Nov 2001 19:35:19 -0800 (PST)): "Please use the inc sheet or CAPS to settle in the morning."
+- `corpus/williams-w3/sent_items/117.` (Mon, 5 Nov 2001 15:48:45 -0800 (PST)): "Basically, we were awarded mw's on a congestion management schedule and the published prices did not match our bids."
+- `corpus/williams-w3/sent_items/159.` (Mon, 22 Oct 2001 10:52:45 -0700 (PDT)): "We got awarded cong for hours ending 5,6,7,8,and 23 on the 21st the volumes were 50,100,100,75,and 50 respectively."
+- `corpus/williams-w3/sent_items/169.` (Thu, 18 Oct 2001 12:41:54 -0700 (PDT)): "I am concerned that our bids to relieve congestion were awarded but that the respective dollar value for those bids was incorrect."
+- `corpus/williams-w3/sent_items/194.` (Mon, 8 Oct 2001 14:02:43 -0700 (PDT)): "We had two wheels that were not in the inc sheet but were awarded by the CAISO and are in finals in CAPS."
 - ... 12 more in out/data.json and on the dashboard
 
-## 23. Absence and shift coverage
+## 4. Meter flow without deal investigation
 
-Staff arrange desk coverage during vacation, holidays and weekends, and track on-call schedules and handoffs.
+Logistics analysts research flow with no deal, nomination or contract and set up missing deals or tickets. They ask schedulers and traders to identify the right deal.
 
-- Automation: Shared coverage calendar with automatic handoff notices.
-- Estimate: 42 dated messages / 26.4 months = 1.59/month; x 10 min x 0.5 / 60 = 0.1 h/month; x $85 = $8/month
-- Seen 2000-01-10 to 2002-03-25 in 20 calendar months; 0 undated messages
-- People: bill.williams@enron.com (11), mary.poorman@enron.com (5), robert.lloyd@enron.com (5), carlos.rodriguez@enron.com (4), robert.cotten@enron.com (2)
-- Stalls: 2 quotes show waiting, chasing or rework; 19 reply gaps in these threads, median 19.8 h, 7 over 48 h
-
-Evidence:
-
-- `corpus/farmer-d/logistics/142.` (Wed, 9 May 2001 13:18:48 -0700 (PDT)): "Tom Acton will be my back up 713-571-3256, pager 713-707-3527"
-- `corpus/farmer-d/logistics/210.` (Mon, 26 Mar 2001 11:33:00 -0800 (PST)): "Friday 3/23 - Received a page from Silver in Gas Control at 8:00 pm regarding the Gulf Plains Plant."
-- `corpus/farmer-d/logistics/229.` (Mon, 12 Mar 2001 11:43:00 -0800 (PST)): "Please find attached the On-Call Notes for the weekend of 3/10 & 11/01."
-- `corpus/farmer-d/logistics/227.` (Wed, 14 Mar 2001 12:09:00 -0800 (PST)): "I will be out of the office from 3/15 thru 3/25 on vacation."
-- `corpus/farmer-d/logistics/665.` (Mon, 10 Jan 2000 05:03:00 -0800 (PST)): "please forward all correspondence to me directly in the future."
-- `corpus/farmer-d/logistics/776.` (Wed, 9 Feb 2000 03:01:00 -0800 (PST)): "Please call George Grant in my absence at ext. 36224."
-- `corpus/farmer-d/logistics/849.` (Mon, 28 Feb 2000 04:08:00 -0800 (PST)): "In an attempt to continue cross training on our desk, Jackie and Susan will"
-- `corpus/farmer-d/logistics/899.` (Sat, 11 Mar 2000 04:19:00 -0800 (PST)): "Should Daren or Julie get back w/you, while I'm on vacation, please get back w/Anita Luong"
-- ... 35 more in out/data.json and on the dashboard
-
-## 24. Pipeline maintenance and meter shut-in notices
-
-Schedulers relay planned maintenance, outages and meter shut-ins and nomination cuts to commercial and operations teams.
-
-- Automation: Template notices and push alerts from the pipeline outage feed to affected contacts.
-- Estimate: 38 dated messages / 26.6 months = 1.43/month; x 5 min x 0.8 / 60 = 0.1 h/month; x $85 = $8/month
-- Seen 1999-12-27 to 2002-03-15 in 19 calendar months; 0 undated messages
-- People: gary.hanks@enron.com (12), mark.mccoy@enron.com (5), bill.williams@enron.com (4), mary.poorman@enron.com (3), juliann.kemp@enron.com (2)
-- Stalls: 6 quotes show waiting, chasing or rework; 3 reply gaps in these threads, median 23.4 h, 1 over 48 h
+- Automation: Produce a daily exception report matching meter flow to deals and nominations with suggested owners.
+- Estimate: 55 dated messages / 22.5 months = 2.44/month; x 30 min x 0.5 / 60 = 0.6 h/month; x $85 = $51/month
+- Seen 1999-12-16 to 2001-10-31 in 19 calendar months; 0 undated messages
+- People: aimee.lannou@enron.com (19), jackie.young@enron.com (8), michael.olsen@enron.com (5), stella.morris@enron.com (4), mary.poorman@enron.com (4)
+- Stalls: 36 quotes show waiting, chasing or rework; 10 reply gaps in these threads, median 21.9 h, 4 over 48 h
 
 Evidence:
 
-- `corpus/farmer-d/logistics/149.` (Fri, 4 May 2001 13:28:55 -0700 (PDT)): "Looks like the outage scheduled is postponed."
-- `corpus/farmer-d/logistics/150.` (Tue, 1 May 2001 09:23:27 -0700 (PDT)): "What would you like to do with the two day outage on May 8th and 9th. Meter 6722 will be shutdown for two days."
-- `corpus/farmer-d/logistics/171.` (Thu, 19 Apr 2001 10:57:47 -0700 (PDT)): "I need help on this one. I spoke to Gary shortly after he sent this e-mail the other day."
-- `corpus/farmer-d/logistics/200.` (Thu, 29 Mar 2001 18:44:00 -0800 (PST)): "Kinder Morgan will be injecting 30.0/day into Bammel storage during April."
-- `corpus/farmer-d/logistics/613.` (Mon, 27 Dec 1999 00:04:00 -0800 (PST)): "These supply volumes are based on the Supply Deals in the Unify system. If there are variances operationally, then the Sitara Supply Deals should be lowered appropriately."
-- `corpus/farmer-d/logistics/635.` (Thu, 30 Dec 1999 00:44:00 -0800 (PST)): "The 12,200 that was being delivered into Transco off of the 216 for TXU was cut a/o pipeline capacity constraints."
-- `corpus/farmer-d/logistics/671.` (Tue, 11 Jan 2000 08:14:00 -0800 (PST)): "meter 986240 El Campon/Shanghai Common Point was shut in due to a leak on a 6" lateral off of"
-- `corpus/farmer-d/logistics/761.` (Mon, 7 Feb 2000 06:14:00 -0800 (PST)): "The following meters were shut-in for approximately 12 Hours beginning"
-- ... 31 more in out/data.json and on the dashboard
+- `corpus/farmer-d/logistics/31.` (Wed, 31 Oct 2001 09:07:13 -0800 (PST)): "Please set up a valid deal for March 2000 just like either one of these deals whereby HPL is buying gas from ENA on Tejas"
+- `corpus/farmer-d/logistics/72.` (Tue, 21 Aug 2001 06:42:09 -0700 (PDT)): "We are not able to find out July deal for TGLO in the system."
+- `corpus/farmer-d/logistics/137.` (Mon, 21 May 2001 08:01:59 -0700 (PDT)): "We had flow of 76 for the month of April but no deal came across in Sitarra."
+- `corpus/farmer-d/logistics/143.` (Tue, 8 May 2001 14:38:39 -0700 (PDT)): "the meter statement is showing some gas was pulled on days April 04 & 07 that was not priced or pathed."
+- `corpus/farmer-d/logistics/183.` (Wed, 11 Apr 2001 08:31:23 -0700 (PDT)): "I understand that there were no tickets entered into Sitara to cover that flow, so I have captured the transaction"
+- `corpus/farmer-d/logistics/188.` (Tue, 10 Apr 2001 09:33:11 -0700 (PDT)): "I added meter 987195 to the above deal for August 1999 to clean up a strangers gas issue for Clem."
+- `corpus/farmer-d/logistics/209.` (Mon, 26 Mar 2001 12:49:00 -0800 (PST)): "No record here and I was here at that time. He may have done it with Janet."
+- `corpus/farmer-d/logistics/215.` (Wed, 21 Mar 2001 17:18:00 -0800 (PST)): "This meter has recorded flow for the following days with no deal."
+- ... 49 more in out/data.json and on the dashboard
 
-## 25. Daily position and short-long notices
+## 5. Weekly California capacity reporting
 
-Pipelines and desks send long, short and shortfall position notices that are relayed to traders. Lending and short position scheduling follows.
+Analysts compile and send the weekly California capacity and basis report to the desk.
 
-- Automation: Parse the notices and broadcast alerts to traders automatically, with scheduling suggestions.
-- Estimate: 23 dated messages / 10.6 months = 2.17/month; x 5 min x 0.8 / 60 = 0.1 h/month; x $85 = $8/month
-- Seen 2001-01-19 to 2001-12-09 in 7 calendar months; 0 undated messages
-- People: bill.williams@enron.com (21), darron.giron@enron.com (1), albert.meyers@enron.com (1)
+- Automation: Generate the report automatically from source data and email on a schedule.
+- Estimate: 13 dated messages / 4.8 months = 2.71/month; x 20 min x 0.7 / 60 = 0.6 h/month; x $85 = $51/month
+- Seen 2001-10-26 to 2002-03-22 in 5 calendar months; 0 undated messages
+- People: michelle.lokay@enron.com (13)
+- Stalls: 1 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
+
+Evidence:
+
+- `corpus/lokay-m/inbox/10.` (Fri, 26 Oct 2001 07:22:26 -0700 (PDT)): "Transwestern's average deliveries to California were 945 MMBtu/d (87%), with San Juan lateral throughput at 865 MMBtu/d."
+- `corpus/lokay-m/inbox/32.` (Fri, 22 Mar 2002 07:22:48 -0800 (PST)): "Transwestern's average deliveries to California were 884 MMBtu/d (81%), with San Juan lateral throughput at 773 MMBtu/d."
+- `corpus/lokay-m/sent_items/18.` (Fri, 14 Dec 2001 11:37:51 -0800 (PST)): "California Capacity Report for Week of 12/10-12/14"
+- `corpus/lokay-m/sent_items/30.` (Thu, 24 Jan 2002 07:22:04 -0800 (PST)): "California Capacity Report for Week of 01/21-01/25"
+- `corpus/lokay-m/sent_items/40.` (Fri, 18 Jan 2002 12:02:50 -0800 (PST)): "California Capacity Report for Week of 01/14-01/18"
+- `corpus/lokay-m/sent_items/46.` (Fri, 11 Jan 2002 09:02:07 -0800 (PST)): "Sorry, the effective date for this new report is 01/07-01/11."
+- `corpus/lokay-m/sent_items/47.` (Fri, 11 Jan 2002 06:30:39 -0800 (PST)): "Transwestern's average deliveries to California were 855 MMBtu/d (79%), with San Juan lateral throughput at 839 MMBtu/d."
+- `corpus/lokay-m/sent_items/86.` (Fri, 8 Feb 2002 07:26:16 -0800 (PST)): "Transwestern's average deliveries to California were 1011 MMBtu/d (93%), with San Juan lateral throughput at 872 MMBtu/d."
+- ... 5 more in out/data.json and on the dashboard
+
+## 6. Deal corrections in Sitara
+
+Traders and schedulers ask for deal price, volume, counterparty or rate corrections in Sitara.
+
+- Automation: Provide a structured correction request form with validation and audit trail.
+- Estimate: 72 dated messages / 23.8 months = 3.03/month; x 15 min x 0.6 / 60 = 0.5 h/month; x $85 = $42/month
+- Seen 1999-12-21 to 2001-12-14 in 24 calendar months; 0 undated messages
+- People: darron.giron@enron.com (20), katherine.herrera@enron.com (5), mark.mccoy@enron.com (5), mary.poorman@enron.com (4), thu.nguyen@enron.com (3)
+- Stalls: 45 quotes show waiting, chasing or rework; 11 reply gaps in these threads, median 0.7 h, 2 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/1.` (Fri, 14 Dec 2001 08:11:23 -0800 (PST)): "we request the deals be zeroed out. Call me if this is a problem."
+- `corpus/farmer-d/logistics/1.` (Fri, 14 Dec 2001 08:11:23 -0800 (PST)): "Here is a list of the 66 physical deals that were zeroed out from December 15 onwards las night."
+- `corpus/farmer-d/logistics/15.` (Tue, 27 Nov 2001 10:54:24 -0800 (PST)): "Can you change the counterparty name on deal 93836 to Black Marlin Pipeline Company Inc.?"
+- `corpus/farmer-d/logistics/22.` (Thu, 8 Nov 2001 12:02:46 -0800 (PST)): "Can you back date deals 83347 and 83905 to start 6/1/99 through 12/31/99 for the Black Marlin meter."
+- `corpus/farmer-d/logistics/31.` (Wed, 31 Oct 2001 09:07:13 -0800 (PST)): "it needs to be Brokered instead of Service as Tejas does not show any transport."
+- `corpus/farmer-d/logistics/40.` (Fri, 19 Oct 2001 14:42:26 -0700 (PDT)): "all deals booked under TXU Gas Distribution should be confirmed as TXU Gas Company."
+- `corpus/farmer-d/logistics/73.` (Fri, 17 Aug 2001 13:21:48 -0700 (PDT)): "For June, I need a couple of things changed in Sitara:"
+- `corpus/farmer-d/logistics/74.` (Fri, 17 Aug 2001 12:54:45 -0700 (PDT)): "For June, I need a couple of things changed in Sitara:"
+- ... 73 more in out/data.json and on the dashboard
+
+## 7. Expired deal extensions for metered flow
+
+Schedulers ask deal-entry staff to extend expired or short deal tickets so metered flow and allocation exceptions are covered. Requests arrive when flow shows up without a valid deal.
+
+- Automation: Auto-detect meter flow lacking a valid deal and propose or apply the extension for approval.
+- Estimate: 66 dated messages / 19.2 months = 3.44/month; x 15 min x 0.6 / 60 = 0.5 h/month; x $85 = $42/month
+- Seen 1999-12-15 to 2001-07-20 in 19 calendar months; 0 undated messages
+- People: jackie.young@enron.com (21), mary.poorman@enron.com (9), michael.olsen@enron.com (7), aimee.lannou@enron.com (6), julie.meyers@enron.com (4)
+- Stalls: 33 quotes show waiting, chasing or rework; 20 reply gaps in these threads, median 18.9 h, 6 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/95.` (Fri, 20 Jul 2001 06:39:52 -0700 (PDT)): "I have not heard back from Mike Olsen on this."
+- `corpus/farmer-d/logistics/112.` (Wed, 20 Jun 2001 13:46:49 -0700 (PDT)): "Has contract expired? Unable to get deal to come across to Unify Settlements."
+- `corpus/farmer-d/logistics/114.` (Fri, 15 Jun 2001 09:04:56 -0700 (PDT)): "Deal 70120 has been extended through May 31, 2001."
+- `corpus/farmer-d/logistics/145.` (Tue, 8 May 2001 06:29:32 -0700 (PDT)): "I need deal ticket 745546 extended on both ends. 4/23 for flow of 35 and 5/1/ for flow of 132."
+- `corpus/farmer-d/logistics/148.` (Mon, 7 May 2001 09:14:44 -0700 (PDT)): "I need deal ticket 745546 extended on both ends. 4/23 for flow of 35 and 5/1/ for flow of 132."
+- `corpus/farmer-d/logistics/194.` (Wed, 4 Apr 2001 13:48:00 -0700 (PDT)): "This deal has expired for Teco Gas Processing, but we did have a sale in 02/01."
+- `corpus/farmer-d/logistics/195.` (Wed, 4 Apr 2001 12:57:00 -0700 (PDT)): "Unable to draft volume in Unify due to the expired deal ticket;"
+- `corpus/farmer-d/logistics/221.` (Tue, 20 Mar 2001 15:55:00 -0800 (PST)): "Can this deal be extended to cover the January and February flow?"
+- ... 61 more in out/data.json and on the dashboard
+
+## 8. Monthly volume reconciliation with pipelines
+
+Analysts reconcile monthly volumes, imbalances and interconnects with pipelines and counterparties. Variances are investigated and corrected.
+
+- Automation: Automate matching of pipeline statements to internal volumes and flag variances.
+- Estimate: 57 dated messages / 27.0 months = 2.11/month; x 30 min x 0.5 / 60 = 0.5 h/month; x $85 = $42/month
+- Seen 1999-12-20 to 2002-03-22 in 20 calendar months; 0 undated messages
+- People: michelle.lokay@enron.com (7), mary.poorman@enron.com (4), victor.lamadrid@enron.com (4), aimee.lannou@enron.com (3), thu.nguyen@enron.com (3)
+- Stalls: 31 quotes show waiting, chasing or rework; 17 reply gaps in these threads, median 16.7 h, 4 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/62.` (Mon, 10 Sep 2001 11:08:59 -0700 (PDT)): "I need a transport usage ticket to clear these balances"
+- `corpus/farmer-d/logistics/107.` (Fri, 22 Jun 2001 15:06:50 -0700 (PDT)): "the difference between the two pipes for July 2000 is the actuals came in lower than what was nominated"
+- `corpus/farmer-d/logistics/108.` (Fri, 22 Jun 2001 14:50:23 -0700 (PDT)): "I just have a couple of paths that I need to finish it: January 2000 - I need deal #854688 pathed for EPGT"
+- `corpus/farmer-d/logistics/120.` (Fri, 1 Jun 2001 07:50:54 -0700 (PDT)): "I want to confirm the May MidCon volumes for Mobil - I think it is 30,000 mmbtu/day?"
+- `corpus/farmer-d/logistics/159.` (Wed, 25 Apr 2001 12:15:36 -0700 (PDT)): "I think that I have found the missing volumes on Big Cowboy."
+- `corpus/farmer-d/logistics/160.` (Wed, 25 Apr 2001 07:57:59 -0700 (PDT)): "Would you please fax the meter statements from GEPL for February so that I can try to determine which meters"
+- `corpus/farmer-d/logistics/163.` (Tue, 24 Apr 2001 11:02:25 -0700 (PDT)): "However, we are booking an imbalance every month on the parking and lending contract."
+- `corpus/farmer-d/logistics/166.` (Mon, 23 Apr 2001 07:43:03 -0700 (PDT)): "Current Mth: 201K (7.580) Due Oasis 202K 1.176 Due HPL"
+- ... 51 more in out/data.json and on the dashboard
+
+## 9. Deal pricing and invoice verification
+
+Settlements and schedulers verify deal prices and volumes against invoices and counterparties. Price differences are chased and corrected.
+
+- Automation: Automatically compare invoice lines to deal tickets and flag mismatches.
+- Estimate: 43 dated messages / 21.3 months = 2.02/month; x 30 min x 0.5 / 60 = 0.5 h/month; x $85 = $42/month
+- Seen 2000-02-18 to 2001-11-27 in 18 calendar months; 0 undated messages
+- People: megan.parker@enron.com (8), julie.meyers@enron.com (5), darron.giron@enron.com (4), sherlyn.schumack@enron.com (3), l..hernandez@enron.com (2)
+- Stalls: 39 quotes show waiting, chasing or rework; 5 reply gaps in these threads, median 20.3 h, 1 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/16.` (Tue, 27 Nov 2001 10:20:53 -0800 (PST)): "Will you let me know when this change has been made? I need to get some payments finaled by 3pm tomorrow."
+- `corpus/farmer-d/logistics/29.` (Wed, 31 Oct 2001 11:51:29 -0800 (PST)): "I have another HPLC issue...I received an invoice from Four Square Gas Company today for May 2001 gas that was never paid."
+- `corpus/farmer-d/logistics/67.` (Tue, 4 Sep 2001 12:13:24 -0700 (PDT)): "ENA was invoiced by Coral Energy for two deals on Tejas for June 2001 that I do not see in the system."
+- `corpus/farmer-d/logistics/77.` (Tue, 14 Aug 2001 15:25:03 -0700 (PDT)): "it was actualized at 0. He thinks this is incorrect."
+- `corpus/farmer-d/logistics/91.` (Fri, 27 Jul 2001 06:47:06 -0700 (PDT)): "I have a price issue with MGI Supply for January 2001."
+- `corpus/farmer-d/logistics/99.` (Mon, 9 Jul 2001 08:38:26 -0700 (PDT)): "I have not received a response from you regarding the pricing discrepancies on these deals."
+- `corpus/farmer-d/logistics/105.` (Tue, 26 Jun 2001 05:51:04 -0700 (PDT)): "Was that trade between ENA & AEP or HPLC & AEP?"
+- `corpus/farmer-d/logistics/110.` (Thu, 21 Jun 2001 09:27:54 -0700 (PDT)): "The customer is showing a pricing difference according to what we have in Sitara."
+- ... 36 more in out/data.json and on the dashboard
+
+## 10. Credit and risk book officialization
+
+Staff officialize books and track unofficialized books before credit reporting.
+
+- Automation: Automate nightly checks and alerts for unofficialized books.
+- Estimate: 13 dated messages / 6.3 months = 2.06/month; x 20 min x 0.7 / 60 = 0.5 h/month; x $85 = $42/month
+- Seen 2000-07-12 to 2001-01-22 in 5 calendar months; 0 undated messages
+- People: darron.giron@enron.com (13)
 - Stalls: 3 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
 
 Evidence:
 
-- `corpus/giron-d/sent/312.` (Fri, 19 Jan 2001 06:32:00 -0800 (PST)): "Make sure your group is looking out for this."
-- `corpus/williams-w3/inbox/133.` (Sun, 9 Dec 2001 21:52:27 -0800 (PST)): "I cut IID to a 100mw from a 120mw which integrated to a 115mw"
-- `corpus/williams-w3/sent_items/168.` (Thu, 18 Oct 2001 16:18:46 -0700 (PDT)): "ST-WBOM is long at PV parking with PNM for HE 2 through HE 5, 20 mws each hour--for Friday and Saturday."
-- `corpus/williams-w3/sent_items/148.` (Thu, 25 Oct 2001 17:38:04 -0700 (PDT)): "Please sell this energy in the off-peak (on-peak will go to fill our W-BOM short)."
-- `corpus/williams-w3/sent_items/171.` (Wed, 17 Oct 2001 10:38:21 -0700 (PDT)): "We are short 3 pieces tomorrow at $27.20, $28.00, and a piece at the ST-CALI index."
-- `corpus/williams-w3/sent_items/175.` (Mon, 15 Oct 2001 09:55:55 -0700 (PDT)): "We are short 2 pieces of BOM at SP-15 7-22."
-- `corpus/williams-w3/sent_items/183.` (Wed, 10 Oct 2001 13:28:11 -0700 (PDT)): "Please Buy to fill this short at the MidC, for the STNW book."
-- `corpus/williams-w3/sent_items/198.` (Wed, 3 Oct 2001 10:44:23 -0700 (PDT)): "We are long at MIDC for Tuesday, 10/02/01. HE 7-22 at 25mw, #797763.1. This is due to parking by the NW Cash desk."
-- ... 16 more in out/data.json and on the dashboard
+- `corpus/giron-d/sent/309.` (Mon, 22 Jan 2001 01:53:00 -0800 (PST)): "did you calc and officialize the book one last time to insure that the positions are zeroed out for credit purposes?"
+- `corpus/giron-d/sent/401.` (Mon, 11 Dec 2000 03:00:00 -0800 (PST)): "if a book is no longer used, please officialize it the first day it is no longer used, so credit will pick up 0"
+- `corpus/giron-d/sent/500.` (Mon, 13 Nov 2000 07:19:00 -0800 (PST)): "I have updated the list to include every book we officialize each night."
+- `corpus/giron-d/sent/502.` (Mon, 13 Nov 2000 05:46:00 -0800 (PST)): "I appologize for the tardiness of this list."
+- `corpus/giron-d/sent/492.` (Tue, 14 Nov 2000 00:50:00 -0800 (PST)): "I believe this is all of the Enovate/EMW books that are officialized each"
+- `corpus/giron-d/sent/491.` (Tue, 14 Nov 2000 01:26:00 -0800 (PST)): "Here is another one. It will be another Chicago book."
+- `corpus/giron-d/sent/533.` (Thu, 2 Nov 2000 02:39:00 -0800 (PST)): "Let's make sure we are doing this every night. I think Jason has been running the official post id macro most nights"
+- `corpus/giron-d/sent/580.` (Tue, 17 Oct 2000 08:20:00 -0700 (PDT)): "If you had the same book and portfolio code for more than one book (ex. GG) it will pull in all GG post-id's."
+- ... 5 more in out/data.json and on the dashboard
+
+## 11. Trading book and system access setup
+
+Managers request trading books, user IDs and system access for new traders and desks. Administrators set these up and confirm.
+
+- Automation: Provide a self-service request form with approval routing and automated provisioning.
+- Estimate: 59 dated messages / 23.2 months = 2.54/month; x 20 min x 0.5 / 60 = 0.4 h/month; x $85 = $34/month
+- Seen 2000-03-03 to 2002-02-06 in 17 calendar months; 0 undated messages
+- People: darron.giron@enron.com (26), bill.williams@enron.com (7), kam.keiser@enron.com (5), m..love@enron.com (4), arsystem@mailman.enron.com (2)
+- Stalls: 15 quotes show waiting, chasing or rework; 6 reply gaps in these threads, median 1.2 h, 1 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/87.` (Tue, 31 Jul 2001 05:56:31 -0700 (PDT)): "You have received this email because you are listed as a data approver."
+- `corpus/farmer-d/logistics/870.` (Fri, 3 Mar 2000 00:54:00 -0800 (PST)): "Please give her access to a recorded line."
+- `corpus/farmer-d/logistics/1339.` (Wed, 16 Aug 2000 03:08:00 -0700 (PDT)): "Request Type: New Hire-Employee"
+- `corpus/farmer-d/logistics/1361.` (Wed, 23 Aug 2000 11:34:00 -0700 (PDT)): "Additional Information for Security Resource Request DJFR-4NGPA6 has been"
+- `corpus/farmer-d/logistics/1407.` (Thu, 14 Sep 2000 01:58:00 -0700 (PDT)): "Please review and act upon this request. You have received this email because the requester specified you as their Manager."
+- `corpus/giron-d/inbox/6.` (Wed, 6 Feb 2002 12:30:58 -0800 (PST)): "Your PRODUCTION User ID and Password has been set up on UBSWenergy."
+- `corpus/giron-d/inbox/10.` (Wed, 6 Feb 2002 07:40:55 -0800 (PST)): "I am attaching the application that you can use to grant access to the books in your regions."
+- `corpus/giron-d/inbox/38.` (Thu, 31 Jan 2002 11:36:00 -0800 (PST)): "You have received this email because you are listed as a data approver."
+- ... 57 more in out/data.json and on the dashboard
+
+## 12. Daily gas nomination submissions
+
+Schedulers submit or change daily and monthly gas nominations for counterparties, plants and producers. Producers and customers send revisions that must be entered.
+
+- Automation: Ingest nomination files and change emails into the scheduling system automatically with confirmations.
+- Estimate: 57 dated messages / 20.3 months = 2.81/month; x 15 min x 0.6 / 60 = 0.4 h/month; x $85 = $34/month
+- Seen 1999-12-14 to 2001-08-24 in 17 calendar months; 1 undated messages
+- People: rickya@calpine.com (10), susan.trevino@enron.com (8), ami.chokshi@enron.com (6), tom.acton@enron.com (5), michael.mitcham@enron.com (4)
+- Stalls: 4 quotes show waiting, chasing or rework; 7 reply gaps in these threads, median 19.8 h, 2 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/131.` (Wed, 23 May 2001 14:17:07 -0700 (PDT)): "Could we please make the appropriate nomination change and also let me know how we plan to price the buyback."
+- `corpus/farmer-d/logistics/583.` (Tue, 14 Dec 1999 06:26:00 -0800 (PST)): "These were buybacks that were incorrectly nominated to transport contracts"
+- `corpus/farmer-d/logistics/586.` (Wed, 15 Dec 1999 00:40:00 -0800 (PST)): "Here's REVISED December 1999 (effective 12/9/99 ) setup for Josey: (using 1.081 Btu/Mcf)"
+- `corpus/farmer-d/logistics/587.` (Wed, 15 Dec 1999 00:42:00 -0800 (PST)): "Here's REVISED December 1999 (effective 12/15/99 ) setup for Josey: (using 1.081 Btu/Mcf)"
+- `corpus/farmer-d/logistics/685.` (Fri, 14 Jan 2000 08:38:00 -0800 (PST)): "(See attached file: hpl0115.xls)"
+- `corpus/farmer-d/logistics/716.` (Tue, 25 Jan 2000 09:28:00 -0800 (PST)): "HPL Nomination for January 26, 2000"
+- `corpus/farmer-d/logistics/719.` (Tue, 25 Jan 2000 08:59:00 -0800 (PST)): "Enron Methanol nominates the following requirements for the Methanol Plant for February 2000:"
+- `corpus/farmer-d/logistics/721.` (Wed, 26 Jan 2000 01:20:00 -0800 (PST)): "i'll fix it ... that's not right ...."
+- ... 52 more in out/data.json and on the dashboard
+
+## 13. Moving deals between books
+
+Traders ask for misbooked or month-end deals to be flipped to the correct book for settlement or invoicing.
+
+- Automation: Create a request form and script that moves deals and logs the change.
+- Estimate: 31 dated messages / 17.1 months = 1.81/month; x 15 min x 0.6 / 60 = 0.3 h/month; x $85 = $26/month
+- Seen 2000-08-29 to 2002-01-31 in 11 calendar months; 0 undated messages
+- People: darron.giron@enron.com (26), m..love@enron.com (2), julie.meyers@enron.com (1), thomas.engel@enron.com (1), bill.williams@enron.com (1)
+- Stalls: 11 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/175.` (Tue, 17 Apr 2001 08:19:44 -0700 (PDT)): "Please confirm that it is the Crude Swap and rebook as necessary."
+- `corpus/farmer-d/logistics/1371.` (Tue, 29 Aug 2000 00:24:00 -0700 (PDT)): "When you convert to ENA - IM Texas - don't forget to remove the evergreen flag on the old ECT - IM Waha deals."
+- `corpus/giron-d/inbox/39.` (Thu, 31 Jan 2002 08:16:32 -0800 (PST)): "Attached is the list of counterparties we need moved today."
+- `corpus/giron-d/inbox/44.` (Thu, 31 Jan 2002 06:29:02 -0800 (PST)): "Pleae let me know when this is done, we are waiting to calc today on this."
+- `corpus/giron-d/sent/23.` (Wed, 2 May 2001 09:31:00 -0700 (PDT)): "The WEST-PERM deals have been flipped."
+- `corpus/giron-d/sent/124.` (Tue, 27 Mar 2001 03:34:00 -0800 (PST)): "Can you please have this deal rebooked as indicated by credit."
+- `corpus/giron-d/sent/127.` (Fri, 23 Mar 2001 06:02:00 -0800 (PST)): "Can you please have the following deals rebooked from ENA to ECC."
+- `corpus/giron-d/sent/114.` (Wed, 28 Mar 2001 06:16:00 -0800 (PST)): "Here is a list of the deals that I've come across in the different books that"
+- ... 26 more in out/data.json and on the dashboard
+
+## 14. Unallocated gas write-off approvals
+
+Schedulers and logistics staff ask managers to approve writing off unallocated or unaccounted gas volumes. Approvers review the meter volumes before sign-off.
+
+- Automation: Build an approval workflow that attaches meter and volume details and records sign-off.
+- Estimate: 24 dated messages / 4.8 months = 5.0/month; x 10 min x 0.4 / 60 = 0.3 h/month; x $85 = $26/month
+- Seen 2000-08-18 to 2001-01-12 in 5 calendar months; 0 undated messages
+- People: clem.cernosek@enron.com (20), robert.cotten@enron.com (2), fred.boas@enron.com (1), aimee.lannou@enron.com (1)
+- Stalls: 3 quotes show waiting, chasing or rework; 2 reply gaps in these threads, median 61.4 h, 1 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/1346.` (Fri, 18 Aug 2000 04:21:00 -0700 (PDT)): "Logistics needs either a deal to record these volumes which have flowed into HPL's Pipeline or"
+- `corpus/farmer-d/logistics/1468.` (Tue, 24 Oct 2000 02:04:00 -0700 (PDT)): "The volumes that we determined to be written off at this meter need to go"
+- `corpus/farmer-d/logistics/1499.` (Tue, 7 Nov 2000 07:45:00 -0800 (PST)): "Logistics needs approval to writeoff this volume to Unaccounted for Gas Loss."
+- `corpus/farmer-d/logistics/1961.` (Mon, 11 Dec 2000 08:27:00 -0800 (PST)): "Logistics needs approval to writeoff these volumes to Unaccounted for Gas."
+- `corpus/farmer-d/logistics/1963.` (Tue, 12 Dec 2000 05:44:00 -0800 (PST)): "We just need a deal set up so we can write these volumes off."
+- `corpus/farmer-d/logistics/1973.` (Thu, 14 Dec 2000 05:12:00 -0800 (PST)): "Here are the months and volumes that need resolution:"
+- `corpus/farmer-d/logistics/1973.` (Thu, 14 Dec 2000 05:12:00 -0800 (PST)): "Volume Mgmt had previously requested a deal to cover these volumes from"
+- `corpus/farmer-d/logistics/1974.` (Thu, 14 Dec 2000 08:54:00 -0800 (PST)): "Logistics needs approval to writeoff these volumes to Unaccounted for Gas. Please print, sign, and return original to Clem Cernosek."
+- ... 17 more in out/data.json and on the dashboard
+
+## 15. Monthly hours and activity surveys
+
+Staff collect monthly hours and activity driver surveys from teams for cost allocation.
+
+- Automation: Use an online survey with automatic reminders and consolidated results.
+- Estimate: 21 dated messages / 17.2 months = 1.22/month; x 20 min x 0.7 / 60 = 0.3 h/month; x $85 = $26/month
+- Seen 2000-02-29 to 2001-08-07 in 9 calendar months; 0 undated messages
+- People: shari.mao@enron.com (10), james.scribner@enron.com (6), suzanne.nicholie@enron.com (2), roxanne.saldana@enron.com (1), brenda.herod@enron.com (1)
+- Stalls: 5 quotes show waiting, chasing or rework; 3 reply gaps in these threads, median 168.3 h, 3 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/84.` (Tue, 7 Aug 2001 11:13:38 -0700 (PDT)): "I noticed you both attributed hours to the ES002 Activity in the hours survey."
+- `corpus/farmer-d/logistics/854.` (Tue, 29 Feb 2000 00:22:00 -0800 (PST)): "Please provide a completed "Hours" survey for each position within your group. This survey will collect the the time your team spent"
+- `corpus/farmer-d/logistics/856.` (Tue, 29 Feb 2000 05:52:00 -0800 (PST)): "Please fill out the attached activity driver survey with February numbers for your RC by end of day Friday, March 3rd."
+- `corpus/farmer-d/logistics/923.` (Mon, 20 Mar 2000 08:43:00 -0800 (PST)): "If there is a specialist in your team, we have not received a survey from this person."
+- `corpus/farmer-d/logistics/997.` (Fri, 31 Mar 2000 03:44:00 -0800 (PST)): "For the month of March, please provide a completed "Hours" survey for each position within your group."
+- `corpus/farmer-d/logistics/998.` (Fri, 31 Mar 2000 04:22:00 -0800 (PST)): "Please fill out the attached activity driver survey with March numbers for your RC by end of day Wednesday"
+- `corpus/farmer-d/logistics/1084.` (Tue, 2 May 2000 01:44:00 -0700 (PDT)): "Please fill out the attached activity driver survey with April numbers for your RC by end of day Thursday, May 4th."
+- `corpus/farmer-d/logistics/1154.` (Tue, 30 May 2000 04:43:00 -0700 (PDT)): "Attached please find the Activity Survey for the month of May, 2000."
+- ... 14 more in out/data.json and on the dashboard
+
+## 16. Meeting and training scheduling
+
+Assistants schedule meetings, training classes and events and collect confirmations.
+
+- Automation: Use shared calendar booking and automated RSVP tracking.
+- Estimate: 74 dated messages / 26.0 months = 2.85/month; x 10 min x 0.5 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-01-19 to 2002-03-22 in 23 calendar months; 0 undated messages
+- People: bill.williams@enron.com (20), darron.giron@enron.com (12), michelle.lokay@enron.com (6), heather.choate@enron.com (4), yvette.connevey@enron.com (3)
+- Stalls: 6 quotes show waiting, chasing or rework; 10 reply gaps in these threads, median 163.4 h, 6 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/80.` (Mon, 13 Aug 2001 11:50:52 -0700 (PDT)): "I will be sending both our customers and employees a confirmation of this weekend's itinerary, today."
+- `corpus/farmer-d/logistics/104.` (Wed, 27 Jun 2001 14:08:49 -0700 (PDT)): "If you plan on replacing them with another customer, please let me know no later than Friday"
+- `corpus/farmer-d/logistics/699.` (Wed, 19 Jan 2000 09:09:00 -0800 (PST)): "Please plan to attend a meeting Tuesday the 25th from 4 - 5 pm reviewing the"
+- `corpus/farmer-d/logistics/808.` (Thu, 17 Feb 2000 04:03:00 -0800 (PST)): "I also realize we have some follow-up to do, and would like for us to schedule our next time to meet."
+- `corpus/farmer-d/logistics/841.` (Thu, 24 Feb 2000 08:00:00 -0800 (PST)): "The date and time of the Baxter/Whalley meeting has been changed, please mark your calendar as follows"
+- `corpus/farmer-d/logistics/842.` (Thu, 24 Feb 2000 09:10:00 -0800 (PST)): "Please hold Thursday, March 9th 11:30 - 5:00 pm as Tentative for the Follow Up Meeting to our Off-Site."
+- `corpus/farmer-d/logistics/915.` (Sun, 19 Mar 2000 10:51:00 -0800 (PST)): "Please make note of the room change, Monday's Devon pricing (January) meeting"
+- `corpus/farmer-d/logistics/1113.` (Wed, 17 May 2000 04:02:00 -0700 (PDT)): "Let me know if you can make this."
+- ... 66 more in out/data.json and on the dashboard
+
+## 17. System and market outage notices
+
+Staff distribute system outage, pipeline maintenance and market notices to traders and schedulers.
+
+- Automation: Route notices automatically from source feeds to targeted lists.
+- Estimate: 71 dated messages / 26.6 months = 2.67/month; x 5 min x 0.8 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 1999-12-27 to 2002-03-15 in 22 calendar months; 0 undated messages
+- People: bill.williams@enron.com (20), gary.hanks@enron.com (10), crcommunications@caiso.com (9), sabrae.zajac@enron.com (3), marketopshourahead@caiso.com (3)
+- Stalls: 7 quotes show waiting, chasing or rework; 3 reply gaps in these threads, median 23.4 h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/26.` (Fri, 2 Nov 2001 12:46:22 -0800 (PST)): "W E E K E N D S Y S T E M S A V A I L A B I L I T Y"
+- `corpus/farmer-d/logistics/25.` (Fri, 2 Nov 2001 13:06:41 -0800 (PST)): "CORRECTION ON WEST DESK"
+- `corpus/farmer-d/logistics/76.` (Wed, 15 Aug 2001 09:29:32 -0700 (PDT)): "Please reply and tell us when we can shut down the Unify Gas Production system for this maintenance on Saturday, Aug. 18th."
+- `corpus/farmer-d/logistics/150.` (Tue, 1 May 2001 09:23:27 -0700 (PDT)): "What would you like to do with the two day outage on May 8th and 9th. Meter 6722 will be shutdown for two days."
+- `corpus/farmer-d/logistics/613.` (Mon, 27 Dec 1999 00:04:00 -0800 (PST)): "You may want to notify the traders that there will not be as much supply in King Ranch to meet these sales."
+- `corpus/farmer-d/logistics/632.` (Wed, 29 Dec 1999 07:05:00 -0800 (PST)): "The following meters will be shut in at approximately 8:00 AM on January 4, 2000"
+- `corpus/farmer-d/logistics/671.` (Tue, 11 Jan 2000 08:14:00 -0800 (PST)): "The meter will be shut in until late Thursday or early on Friday, January 13 or 14, after repairs are complete."
+- `corpus/farmer-d/logistics/674.` (Tue, 11 Jan 2000 14:15:00 -0800 (PST)): "In order to prepare for the upcoming Sitara Release to production scheduled"
+- ... 64 more in out/data.json and on the dashboard
+
+## 18. Performance review and HR administration
+
+HR and managers run performance reviews, surveys, hiring and onboarding paperwork.
+
+- Automation: Use an HR workflow system for reviews, requisitions and onboarding.
+- Estimate: 38 dated messages / 23.0 months = 1.65/month; x 10 min x 0.8 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-03-07 to 2002-02-05 in 16 calendar months; 0 undated messages
+- People: darron.giron@enron.com (13), bill.williams@enron.com (7), brenda.herod@enron.com (3), amy.fitzpatrick@enron.com (3), yvette.connevey@enron.com (2)
+- Stalls: 14 quotes show waiting, chasing or rework; 3 reply gaps in these threads, median 1.1 h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/37.` (Wed, 24 Oct 2001 11:49:30 -0700 (PDT)): "This is now the new policy. Please email justification to me when hiring replacements."
+- `corpus/farmer-d/logistics/887.` (Tue, 7 Mar 2000 09:18:00 -0800 (PST)): "Please fill out and have submitted back to Kim by Friday at 3:00 pm."
+- `corpus/farmer-d/logistics/966.` (Mon, 27 Mar 2000 01:45:00 -0800 (PST)): "Please read the attached and provide Shelley the requested information if you have needs for a new analyst or summer intern!!"
+- `corpus/farmer-d/logistics/1117.` (Thu, 18 May 2000 07:31:00 -0700 (PDT)): "please submit your list of reviewers to Brenda via e-mail."
+- `corpus/farmer-d/logistics/1173.` (Mon, 5 Jun 2000 02:52:00 -0700 (PDT)): "I just wanted to urge you to provide this to me ASAP, as"
+- `corpus/farmer-d/logistics/1496.` (Mon, 6 Nov 2000 08:48:00 -0800 (PST)): "Heather -- Darren and Donna were left off of Bob's e:mail"
+- `corpus/farmer-d/logistics/3214.` (Mon, 8 May 2000 10:14:00 -0700 (PDT)): "The Performance Management Process is now Enron wide."
+- `corpus/farmer-d/logistics/3216.` (Fri, 9 Jun 2000 04:39:00 -0700 (PDT)): "Each of you will provide a general business assessment of your team."
+- ... 31 more in out/data.json and on the dashboard
+
+## 19. Contract amendments and terminations
+
+Contract staff prepare, route and track amendments, name changes and termination letters.
+
+- Automation: Use a contract workflow tool with templates and signature tracking.
+- Estimate: 29 dated messages / 24.6 months = 1.18/month; x 30 min x 0.4 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-02-29 to 2002-03-20 in 14 calendar months; 0 undated messages
+- People: michelle.lokay@enron.com (11), cheryl.dudley@enron.com (3), marlene.hilliard@enron.com (3), marilyn.colbert@enron.com (2), a..martin@enron.com (1)
+- Stalls: 8 quotes show waiting, chasing or rework; 6 reply gaps in these threads, median 9.1 h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/81.` (Fri, 10 Aug 2001 15:05:01 -0700 (PDT)): "This is to confirm our telephone conversation of earlier today in which we advised that the October 5, 1998 Contract"
+- `corpus/farmer-d/logistics/211.` (Fri, 23 Mar 2001 18:23:00 -0800 (PST)): "Attached is the April 2001 Assignment, Termination & Expiration Report for Houston Pipe Line's contracts."
+- `corpus/farmer-d/logistics/224.` (Fri, 16 Mar 2001 11:58:00 -0800 (PST)): "I don't think we need to do anything. The contract will expire at the end of this month on its own."
+- `corpus/farmer-d/logistics/225.` (Thu, 15 Mar 2001 17:42:00 -0800 (PST)): "Please prepare and send a termination letter by tomorrow March 16, 2001 on the above referenced deal."
+- `corpus/farmer-d/logistics/855.` (Tue, 29 Feb 2000 01:00:00 -0800 (PST)): "This is the final list for February 2000 for counterparty name changes and mergers."
+- `corpus/farmer-d/logistics/900.` (Mon, 13 Mar 2000 03:04:00 -0800 (PST)): "This is the initial merger/name change notice for March 2000."
+- `corpus/farmer-d/logistics/958.` (Fri, 24 Mar 2000 03:39:00 -0800 (PST)): "Contract No. Teco9121 shows in the Global Contract system as PG&E Texas Pipeline, L.P., however, the pipeline name should be"
+- `corpus/farmer-d/logistics/1028.` (Mon, 10 Apr 2000 06:08:00 -0700 (PDT)): "Please let me know if there are any deals attached to these contracts before I terminate them in the system."
+- ... 24 more in out/data.json and on the dashboard
+
+## 20. Deal setup requests for new flow
+
+Create spot, production and storage deals and tickets from counterparty requests.
+
+- Automation: Create tickets from standard request templates automatically.
+- Estimate: 28 dated messages / 23.2 months = 1.21/month; x 15 min x 0.6 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-01-04 to 2001-12-12 in 13 calendar months; 0 undated messages
+- People: vance.taylor@enron.com (4), tom.acton@enron.com (4), stephen.swisher@enron.com (2), mary.poorman@enron.com (2), michael.olsen@enron.com (1)
+- Stalls: 4 quotes show waiting, chasing or rework; 15 reply gaps in these threads, median 27.5 h, 5 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/9.` (Wed, 12 Dec 2001 07:11:30 -0800 (PST)): "The deals have been pathed and I have just actualized and balanced them."
+- `corpus/farmer-d/logistics/14.` (Fri, 30 Nov 2001 05:18:13 -0800 (PST)): "I need a deal entered into Sitra and pathed for the sale of the Centana Storage to AEP."
+- `corpus/farmer-d/logistics/60.` (Wed, 12 Sep 2001 07:15:14 -0700 (PDT)): "I need another deal ticket. I need the opposite of 1038590. The Receipt point is HPL 6780"
+- `corpus/farmer-d/logistics/157.` (Fri, 27 Apr 2001 07:55:32 -0700 (PDT)): "I have created the following tickets to account for the physical and economic impact of the ENA Texas PLE00004 agreement"
+- `corpus/farmer-d/logistics/165.` (Tue, 24 Apr 2001 08:54:42 -0700 (PDT)): "Please add a deal in March for 17, 18, & 19th for 5,000 a day at HSC GD -.03"
+- `corpus/farmer-d/logistics/199.` (Fri, 30 Mar 2001 19:12:00 -0800 (PST)): "Please add a spot sale for Feb 21 at $5.16 for 5K."
+- `corpus/farmer-d/logistics/647.` (Tue, 4 Jan 2000 08:51:00 -0800 (PST)): "Please create a Sitara record for this production at your earliest convenience."
+- `corpus/farmer-d/logistics/659.` (Fri, 7 Jan 2000 05:25:00 -0800 (PST)): "Please set up appropriate deal tickets"
+- ... 20 more in out/data.json and on the dashboard
+
+## 21. Market and energy report distribution
+
+Staff forward daily market, position and performance reports to traders and groups.
+
+- Automation: Automate scheduled report generation and mailing from a maintained list.
+- Estimate: 20 dated messages / 26.4 months = 0.76/month; x 20 min x 0.7 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-01-07 to 2002-03-22 in 11 calendar months; 0 undated messages
+- People: jill.chatterton@enron.com (7), bill.williams@enron.com (3), kimberly.vaughn@enron.com (2), darron.giron@enron.com (2), cheryl.dudley@enron.com (1)
+- Stalls: 3 quotes show waiting, chasing or rework; 1 reply gaps in these threads, median 3695.7 h, 1 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/211.` (Fri, 23 Mar 2001 18:23:00 -0800 (PST)): "If you do not need to receive this report or if you know of someone else that should receive it, please let me know by e-mail or phone"
+- `corpus/farmer-d/logistics/660.` (Fri, 7 Jan 2000 07:30:00 -0800 (PST)): "Attached are the most recent numbers."
+- `corpus/farmer-d/logistics/678.` (Wed, 12 Jan 2000 02:15:00 -0800 (PST)): "Here are the most recent numbers."
+- `corpus/farmer-d/logistics/1077.` (Thu, 27 Apr 2000 06:17:00 -0700 (PDT)): "In order to help spread the EnronOnline success story we have created a new daily report which includes slides and statistics"
+- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "Pasting the full month position below since the attachment keeps bouncing off the gateway."
+- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "1000484 HPL TXU-0084 29/ 5/2001 35,924 25,204 +10,720 SCHEDULED METER-003388"
+- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "1001000 HPL TXU-0200 11/ 5/2001 11,000 16,000 -5,000 SCHEDULED METER-007000"
+- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "1001948 HPL TXU-0348 17/ 5/2001 19,628 14,788 +4,840 SCHEDULED METER-013636"
+- ... 18 more in out/data.json and on the dashboard
+
+## 22. Monthly natural gas P&L reporting
+
+Desks request and review monthly and daily P&L top sheets and restatements. Analysts distribute files.
+
+- Automation: Generate P&L top sheets automatically from the position system on a schedule.
+- Estimate: 15 dated messages / 18.6 months = 0.81/month; x 20 min x 0.7 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-07-18 to 2002-02-04 in 8 calendar months; 0 undated messages
+- People: darron.giron@enron.com (11), richard.tomaski@enron.com (2), lynn.pikofsky@enron.com (1), scott.palmer@enron.com (1)
+- Stalls: 7 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
+
+Evidence:
+
+- `corpus/giron-d/inbox/21.` (Mon, 4 Feb 2002 13:43:34 -0800 (PST)): "We have restated our p&l for 1/31/02."
+- `corpus/giron-d/inbox/25.` (Mon, 4 Feb 2002 09:34:12 -0800 (PST)): "We add erroneously added back Nov and Dec liquidations into Jan for NSS1."
+- `corpus/giron-d/inbox/28.` (Mon, 4 Feb 2002 07:51:25 -0800 (PST)): "Once we correct the problem, we need to change Jan for EMW and enovate."
+- `corpus/giron-d/inbox/36.` (Thu, 31 Jan 2002 12:19:17 -0800 (PST)): "To simplify and speed up the reporting process, I added buttons that will link to the P&L's."
+- `corpus/giron-d/sent/201.` (Fri, 23 Feb 2001 05:31:00 -0800 (PST)): "As part of our monthly testing, we review the monthly Natural Gas P & L"
+- `corpus/giron-d/sent/248.` (Wed, 7 Feb 2001 01:44:00 -0800 (PST)): "He made an error in the sharing calculation."
+- `corpus/giron-d/sent/317.` (Thu, 18 Jan 2001 01:21:00 -0800 (PST)): "We are requesting that you supply the P & L top pages for the last day of the month for those regions that are applicable to you."
+- `corpus/giron-d/sent/317.` (Thu, 18 Jan 2001 01:21:00 -0800 (PST)): "Could you please read this request and get back to Mark with the info ASAP?"
+- ... 10 more in out/data.json and on the dashboard
+
+## 23. Unaccounted gas investigation
+
+Review and clear unaccounted and unallocated gas variances and tickets.
+
+- Automation: Daily exception report with suggested allocations.
+- Estimate: 14 dated messages / 22.6 months = 0.62/month; x 30 min x 0.5 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 2000-01-11 to 2001-11-30 in 8 calendar months; 0 undated messages
+- People: mary.poorman@enron.com (4), rita.wynne@enron.com (2), becky.pitre@enron.com (2), clem.cernosek@enron.com (2), michael.olsen@enron.com (1)
+- Stalls: 11 quotes show waiting, chasing or rework; 2 reply gaps in these threads, median 1.2 h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/14.` (Fri, 30 Nov 2001 05:18:13 -0800 (PST)): "If he cannot have it completed by this close, then we will have unaccounted for until he finishes his reconciliation."
+- `corpus/farmer-d/logistics/670.` (Tue, 11 Jan 2000 04:54:00 -0800 (PST)): "Revision - According to measurement, there is flow of 7,394 in 8/98, however,"
+- `corpus/farmer-d/logistics/669.` (Tue, 11 Jan 2000 01:36:00 -0800 (PST)): "We are currently working to clear some UA4 issues for 1998."
+- `corpus/farmer-d/logistics/910.` (Wed, 15 Mar 2000 11:50:00 -0800 (PST)): "to work as a team, on production months where the UA4 number per our accounting systems is considerably larger"
+- `corpus/farmer-d/logistics/917.` (Mon, 20 Mar 2000 01:00:00 -0800 (PST)): "As of Thursday night's P &L calc., unaccounted for March 2000 on Texas was a little over 400,000 mmbtus."
+- `corpus/farmer-d/logistics/1175.` (Mon, 5 Jun 2000 05:00:00 -0700 (PDT)): "We need to go back to at least January '00 for corrections."
+- `corpus/farmer-d/logistics/1176.` (Mon, 5 Jun 2000 05:10:00 -0700 (PDT)): "All volumes in blue need an explanation."
+- `corpus/farmer-d/logistics/1176.` (Mon, 5 Jun 2000 05:10:00 -0700 (PDT)): "Pat, Troy Klussman was wanting to know when you would have something on the gas loss request below."
+- ... 7 more in out/data.json and on the dashboard
+
+## 24. Bridgeback and feedback error correction
+
+Fix deals failing system bridge or feedback monitor errors.
+
+- Automation: Automate error alerts and retry or correct failed bridges.
+- Estimate: 13 dated messages / 20.5 months = 0.63/month; x 30 min x 0.5 / 60 = 0.2 h/month; x $85 = $17/month
+- Seen 1999-12-29 to 2001-09-14 in 8 calendar months; 0 undated messages
+- People: jackie.young@enron.com (2), mark.mccoy@enron.com (2), michael.olsen@enron.com (1), sherlyn.schumack@enron.com (1), charlotte.hawkins@enron.com (1)
+- Stalls: 12 quotes show waiting, chasing or rework; 6 reply gaps in these threads, median 23.4 h, 1 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/58.` (Fri, 14 Sep 2001 11:51:58 -0700 (PDT)): "the late pathing has caused a bridgeback error for January and February 2001."
+- `corpus/farmer-d/logistics/63.` (Fri, 7 Sep 2001 14:41:12 -0700 (PDT)): "the late pathing has caused a bridgeback error for January and February 2001."
+- `corpus/farmer-d/logistics/629.` (Wed, 29 Dec 1999 03:26:00 -0800 (PST)): "I have an error for Transco Bammel for that 20.0/day on days 23 through 27 - do you change the volumes as they are sent back?"
+- `corpus/farmer-d/logistics/649.` (Wed, 5 Jan 2000 02:03:00 -0800 (PST)): "Meter 980068 has a bridge back error for 9/99 production. This meter is linked to deal 76365"
+- `corpus/farmer-d/logistics/881.` (Mon, 6 Mar 2000 06:47:00 -0800 (PST)): "Could one of you please extend deal # 151203 for meter 1595? This deal expired 12/31/99."
+- `corpus/farmer-d/logistics/1093.` (Mon, 8 May 2000 01:42:00 -0700 (PDT)): "the failed deals which need to be booked into"
+- `corpus/farmer-d/logistics/1323.` (Mon, 7 Aug 2000 23:55:00 -0700 (PDT)): "Keep an eye on the bridge - these are still erroring out."
+- `corpus/farmer-d/logistics/1354.` (Tue, 22 Aug 2000 07:52:00 -0700 (PDT)): "Please have 1/16 added to the deal so the error will clear."
+- ... 6 more in out/data.json and on the dashboard
+
+## 25. Staff coverage and shift scheduling
+
+Managers arrange desk coverage, vacation, shift swaps and weekend on-call rosters.
+
+- Automation: Use a shared roster tool with leave requests and coverage notifications.
+- Estimate: 31 dated messages / 27.1 months = 1.14/month; x 10 min x 0.5 / 60 = 0.1 h/month; x $85 = $8/month
+- Seen 1999-12-20 to 2002-03-25 in 16 calendar months; 0 undated messages
+- People: bill.williams@enron.com (8), robert.lloyd@enron.com (4), carlos.rodriguez@enron.com (3), yvette.connevey@enron.com (2), mark.mccoy@enron.com (2)
+- Stalls: 0 quotes show waiting, chasing or rework; 15 reply gaps in these threads, median 28.5 h, 7 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/227.` (Wed, 14 Mar 2001 12:09:00 -0800 (PST)): "I will be out of the office from 3/15 thru 3/25 on vacation. If you have any questions Mike Olsen ext - 35796 will be the point person."
+- `corpus/farmer-d/logistics/229.` (Mon, 12 Mar 2001 11:43:00 -0800 (PST)): "Please find attached the On-Call Notes for the weekend of 3/10 & 11/01."
+- `corpus/farmer-d/logistics/600.` (Mon, 20 Dec 1999 07:36:00 -0800 (PST)): "In my absence please contact the following persons for any POPS support questions/problems:"
+- `corpus/farmer-d/logistics/776.` (Wed, 9 Feb 2000 03:01:00 -0800 (PST)): "Please call George Grant in my absence at ext. 36224."
+- `corpus/farmer-d/logistics/940.` (Wed, 22 Mar 2000 01:45:00 -0800 (PST)): "I will be on vacation Friday, March 24th,27th,28th and maybe 29th. In my absence please call Jackie Young"
+- `corpus/farmer-d/logistics/941.` (Wed, 22 Mar 2000 02:13:00 -0800 (PST)): "Susan {@ 3-5796} will back up Jackie starting Tuesday, March 28th during my absence for Industrial activity."
+- `corpus/farmer-d/logistics/952.` (Thu, 23 Mar 2000 08:50:00 -0800 (PST)): "I just wanted to confirm my vacation days with you. I have April 13, 14 and 17 , May 5 and August 10."
+- `corpus/farmer-d/logistics/954.` (Fri, 24 Mar 2000 01:13:00 -0800 (PST)): "Please submit your scheduled April Vacation to me by the end of Monday"
+- ... 24 more in out/data.json and on the dashboard
+
+## 26. Monthly counterparty position and volume reports
+
+Produce monthly position and volume reports for traders and utilities.
+
+- Automation: Scheduled generation from position system.
+- Estimate: 8 dated messages / 22.5 months = 0.36/month; x 20 min x 0.7 / 60 = 0.1 h/month; x $85 = $8/month
+- Seen 2000-01-04 to 2001-11-20 in 7 calendar months; 1 undated messages
+- People: kimberly.vaughn@enron.com (4), juliann.kemp@enron.com (1), robert.cotten@enron.com (1), aimee.lannou@enron.com (1), daren.farmer@enron.com (1)
+- Stalls: 2 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
+
+Evidence:
+
+- `corpus/farmer-d/logistics/153.` (Mon, 30 Apr 2001 07:36:41 -0700 (PDT)): "Break down for Duke - Three Rivers/Live Oak"
+- `corpus/farmer-d/logistics/644.` (Tue, 4 Jan 2000 03:38:00 -0800 (PST)): "Attached is the best available for December. I have split 3rd party noms and HPL noms."
+- `corpus/farmer-d/logistics/740.` (Tue, 1 Feb 2000 04:37:00 -0800 (PST)): "Attached are the January numbers."
+- `corpus/farmer-d/logistics/760.` (Mon, 7 Feb 2000 03:29:00 -0800 (PST)): "Attached are the month to date flow volumes."
+- `corpus/farmer-d/logistics/860.` (Wed, 1 Mar 2000 03:16:00 -0800 (PST)): "Attached are the February preliminary numbers....."
+- `corpus/farmer-d/logistics/1162.` (Wed, 31 May 2000 08:25:00 -0700 (PDT)): "The first report reflects buys/sells by HPL across all pipes for the entire month of May."
+- `corpus/farmer-d/logistics/1217.` (Mon, 19 Jun 2000 07:15:00 -0700 (PDT)): "This is the correct spreadsheet for HL&P."
+- `corpus/farmer-d/logistics/3221.` (Tue, 20 Nov 2001 17:48:09 -0800 (PST)): "Please pull your own meters out of this and confirm back to me by close of business Thursday."
+- ... 2 more in out/data.json and on the dashboard
+
+## 27. Prior month adjustment review
+
+Analysts review and settle prior month adjustments and true-ups.
+
+- Automation: Automatically list prior month adjustments with owners and status.
+- Estimate: 7 dated messages / 8.0 months = 0.88/month; x 10 min x 0.8 / 60 = 0.1 h/month; x $85 = $8/month
+- Seen 2001-02-27 to 2001-10-30 in 3 calendar months; 0 undated messages
+- People: bill.williams@enron.com (6), darron.giron@enron.com (1)
+- Stalls: 6 quotes show waiting, chasing or rework; 0 reply gaps in these threads, median None h, 0 over 48 h
+
+Evidence:
+
+- `corpus/giron-d/sent/185.` (Tue, 27 Feb 2001 04:54:00 -0800 (PST)): "Here are the PMA's for January and the remaining PMA's for 2000."
+- `corpus/giron-d/sent/185.` (Tue, 27 Feb 2001 04:54:00 -0800 (PST)): "Darron, you might want to investigate this one further."
+- `corpus/williams-w3/sent_items/134.` (Tue, 30 Oct 2001 17:46:12 -0800 (PST)): "I will, as usual, review each charge and determine its validity before anything hits these books."
+- `corpus/williams-w3/sent_items/135.` (Tue, 30 Oct 2001 17:32:15 -0800 (PST)): "Just need to know why there will be a BOM charge of $5331.90? My impression is that this was totally trued up..."
+- `corpus/williams-w3/sent_items/145.` (Mon, 29 Oct 2001 11:40:53 -0800 (PST)): "I have entered the following annuities to account for discrepancies incurred during the checkout process of February"
+- `corpus/williams-w3/sent_items/419.` (Mon, 9 Jul 2001 14:09:27 -0700 (PDT)): "I will get back to you as soon as I hear from them, but at least we know now"
+- `corpus/williams-w3/sent_items/424.` (Fri, 6 Jul 2001 16:01:44 -0700 (PDT)): "I am still having a problem with the WBOM $108,000 as you are aware."
+- `corpus/williams-w3/sent_items/441.` (Tue, 3 Jul 2001 09:46:35 -0700 (PDT)): "Enpower and the inc sheet do not reflect this change."
 
 ## Processes seen but not ranked
 
+- Expense and time report approvals: 17 messages over 6 calendar month(s); ranking needs >= 3 messages over >= 2 months
 
 ## Assumptions (minutes per touch, automatable share)
 

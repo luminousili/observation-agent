@@ -10,6 +10,8 @@ opportunities and serves a dashboard. Run it with `./observe`.
 - Claude Code subagents in `.claude/agents/` do only the reading and naming:
   `mapper` (cheap model, one batch of messages, strict JSON claims with verbatim quotes),
   `clusterer` (names groups of process labels, no numbers),
+  `assigner` (places labels the clusterer left out, judging from an example quote),
+  `reviewer` (takes quotes that are not that work out of each process),
   `drafter` (writes one SOP/checklist/email/template from validated evidence).
 - `oa/runner.py` is the only place that calls `claude -p`. Keep the isolation flags
   and the child environment there; do not add a second call site.

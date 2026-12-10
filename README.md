@@ -4,6 +4,19 @@ You are given a company's email archive. Build a system that reads all of it, wo
 
 Claude Code is the runtime here. The thing you deliver runs inside it and is driven by it. That is the exercise.
 
+## Run
+
+Needs Python 3.10+ and a logged-in Claude Code CLI (`claude`); no API key.
+
+```sh
+./observe              # reads corpus/, writes out/, serves http://127.0.0.1:8765
+./observe --no-serve   # stop after writing out/
+python3 -m unittest discover -s tests   # tests, no model needed
+python3 -m oa.spotcheck --n 10          # re-check random shipped quotes against corpus/
+```
+
+Inside Claude Code: `/observe`, `/spotcheck`. How it works and where it is weak: `NOTES.md`.
+
 ## The corpus
 
 A subset of the Enron email archive, 3,240 messages, at `corpus/` in this repo. It is raw. Some messages have no usable date. Some are duplicated. One is enormous. The formatting is inconsistent because it came off a real mail server in 2002.

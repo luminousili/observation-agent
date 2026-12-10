@@ -69,4 +69,10 @@ seeing the data. 9 drafts, all passed the citation check.
 **Checks.** `python3 -m oa.spotcheck --all`: 1,956/1,956 quotes found at their offsets.
 A rerun with a `claude` stub that fails if called: 0 model calls, 120 cache hits.
 Every dashboard route rendered in a headless browser with no console errors. `/observe` was
-run once headless (output in `out/logs/slash-observe-output.txt`).
+run once headless (output in `out/logs/slash-observe-output.txt`, from the earlier run).
+
+## 2026-12-10, pre-send check
+
+- **Off-topic evidence in #1.** The assigner had placed a Texas analysis hand-off and an EOL agreements list in the top opportunity from their labels alone. It now sees one subject and quote per label, and a new `reviewer` agent checks each process's quotes (258 removed, listed in `out/logs/off-process-claims.jsonl`). One assigner reply had quoted indexes; they now parse.
+- **Timed cold run.** Fresh clone, empty `.cache/` and `out/`: `./observe --no-serve` took 263 s with 149 model calls. Rerun with a failing `claude` stub: 0 calls, 149 cache hits. `out/` is that run.
+- **Dashboard.** Headless crawl of every link: 1,761 pages, 1,106 message pages, all resolve. The overview sub-counts and the formula results now link too.

@@ -5,7 +5,7 @@ allowed-tools: Bash(./observe:*), Bash(python3 -m oa.spotcheck:*), Read
 ---
 
 Run `./observe --no-serve $ARGUMENTS` from the repository root and wait for it to finish.
-The pipeline itself starts the `mapper`, `clusterer` and `drafter` subagents as
+The pipeline itself starts the `mapper`, `clusterer`, `assigner`, `reviewer` and `drafter` subagents as
 headless `claude -p` workers; do not do their work yourself.
 
 Then:

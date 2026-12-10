@@ -1,8 +1,8 @@
 {
- "stamp": "20261210-152917",
- "seconds": 0.8,
+ "stamp": "20261210-154525",
+ "seconds": 0.5,
  "stages": {
-  "read": 0.6,
+  "read": 0.3,
   "map": 0.0,
   "cluster": 0.2,
   "draft": 0.0
@@ -22,23 +22,55 @@
  },
  "failed_chunks": [],
  "model_calls": 0,
- "cache_hits": 120,
+ "cache_hits": 149,
  "model_failures": 0,
  "notional_usd": 0.0,
- "claims_total": 2005,
- "claims_kept": 1956,
- "claims_dropped": 49,
+ "claims_total": 2009,
+ "claims_kept": 1957,
+ "claims_dropped": 52,
  "drop_reasons": {
-  "quote_not_in_file": 34,
-  "quote_too_short": 15
+  "quote_not_in_file": 39,
+  "quote_too_short": 12,
+  "message_not_in_workers_batch": 1
  },
  "cluster": {
-  "distinct_labels": 1585,
-  "grouped_first_pass": 518,
-  "assigned_second_pass": 649,
-  "judged_not_a_process": 418,
-  "unassigned_labels": 418,
-  "label_in_two_processes": 4
+  "distinct_labels": 1544,
+  "grouped_first_pass": 481,
+  "assigned_second_pass": 449,
+  "judged_not_a_process": 614,
+  "unassigned_labels": 614,
+  "label_in_two_processes": 2,
+  "review": {
+   "off_process_removed": 258,
+   "by_process": {
+    "P03": 6,
+    "P04": 6,
+    "P05": 11,
+    "P07": 32,
+    "P08": 15,
+    "P09": 4,
+    "P10": 12,
+    "P11": 13,
+    "P12": 36,
+    "P13": 8,
+    "P14": 3,
+    "P15": 3,
+    "P16": 10,
+    "P17": 7,
+    "P18": 8,
+    "P19": 3,
+    "P20": 10,
+    "P21": 6,
+    "P22": 19,
+    "P23": 24,
+    "P24": 2,
+    "P25": 2,
+    "P26": 14,
+    "P27": 1,
+    "P28": 3
+   },
+   "review_failed": 0
+  }
  },
  "artifact_problems": [],
  "models": {

@@ -1,0 +1,17 @@
+[    0.8s] read 3240 files (6,787,747 chars): 3205 unique, 35 duplicate files, dates missing/unparseable/out-of-range 1/1/1; 104 chunks; largest corpus/farmer-d/logistics/3221. (350,222 chars) in 8 chunks
+[   19.1s] map 10/104 chunks done (17 model calls, 0 cached)
+[   36.2s] map 20/104 chunks done (27 model calls, 0 cached)
+[   61.2s] map 30/104 chunks done (37 model calls, 0 cached)
+[   74.8s] map 40/104 chunks done (47 model calls, 0 cached)
+[   91.1s] map 50/104 chunks done (57 model calls, 0 cached)
+[  104.8s] map 60/104 chunks done (67 model calls, 0 cached)
+[  118.7s] map 70/104 chunks done (77 model calls, 0 cached)
+[  135.6s] map 80/104 chunks done (87 model calls, 0 cached)
+[  152.8s] map 90/104 chunks done (97 model calls, 0 cached)
+[  179.8s] map 100/104 chunks done (104 model calls, 0 cached)
+[  185.8s] map 104/104 chunks done (104 model calls, 0 cached)
+[  186.0s] citations: 2009 claims from workers, 1957 kept, 52 dropped {'quote_not_in_file': 39, 'quote_too_short': 12, 'message_not_in_workers_batch': 1}
+[  225.2s] cluster: 1544 distinct labels -> 28 processes; 481 grouped by the clusterer, 449 more placed by the assigner, 614 judged not a recurring process, 0 never answered; problems {'label_in_two_processes': 2}
+[  246.0s] review: 258 quotes taken out of 25 processes as not that work; 0 review calls failed
+[  262.3s] artifacts: 5 drafted for 5 eligible opportunities; dropped 0
+[  262.3s] done in 262.3s: 27 ranked opportunities, $1,230/month; 149 model calls, 0 cache hits, 0 failed chunks, 0 artifacts not drafted
