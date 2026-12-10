@@ -216,7 +216,7 @@
       row("Largest message", "<code>" + esc(c.largest_file) + "</code>, " + fmt(c.largest_bytes) + " characters, read in " + c.largest_chunks + " batches") +
       "</tbody></table><h2>Citation check</h2><table><tbody>" +
       row("Claims proposed by readers", fmt(run.claims_total)) + row("Kept (quote found in the cited file)", fmt(run.claims_kept)) +
-      Object.keys(dr).map(function (k) { return row("Dropped: " + k.replace(/_/g, " "), fmt(dr[k])); }).join("") +
+      Object.keys(dr).map(function (k) { return row("Dropped: " + k.replace(/_/g, " "), link("dropped-claims.jsonl", fmt(dr[k]))); }).join("") +
       "</tbody></table><h2>Assumptions per work type</h2><table><thead><tr><th>Work type</th><th class='r'>Minutes per touch</th><th class='r'>Automatable share</th><th>Basis</th></tr></thead><tbody>" +
       Object.keys(D.assumptions).map(function (k) { var x = D.assumptions[k];
         return "<tr><td>" + esc(CAT[k]) + "</td><td class='r'>" + x.minutes + "</td><td class='r'>" + x.share + "</td><td class='small'>" + esc(x.basis) + "</td></tr>"; }).join("") +

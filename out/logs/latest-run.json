@@ -1,8 +1,8 @@
 {
- "stamp": "20261210-152542",
- "seconds": 0.9,
+ "stamp": "20261210-152917",
+ "seconds": 0.8,
  "stages": {
-  "read": 0.7,
+  "read": 0.6,
   "map": 0.0,
   "cluster": 0.2,
   "draft": 0.0

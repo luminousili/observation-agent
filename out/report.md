@@ -1,6 +1,6 @@
 # Where the time goes: automation opportunities in the mail archive
 
-Run 20261210-152542. Read **3,240 files** (3,205 unique messages, 35 duplicate files) in 104 batches. 1,956 cited observations kept, 49 dropped by the citation check.
+Run 20261210-152917. Read **3,240 files** (3,205 unique messages, 35 duplicate files) in 104 batches. 1,956 cited observations kept, 49 dropped by the citation check.
 
 **25 ranked opportunities, 12.3 hours/month, $1,042/month at $85/hour.**
 

@@ -113,6 +113,7 @@ def write_all(out, root, run, messages, kept, ranked, unranked, arts):
     shutil.rmtree(dash, ignore_errors=True)
     shutil.copytree(os.path.join(root, "dashboard"), dash)
     shutil.copytree(art_dir, os.path.join(dash, "artifacts"))
-    shutil.copy(os.path.join(out, "logs", "files-read.tsv"), os.path.join(dash, "files-read.tsv"))
+    for name in ("files-read.tsv", "dropped-claims.jsonl"):  # raw logs, linked from the Method page
+        shutil.copy(os.path.join(out, "logs", name), os.path.join(dash, name))
     with open(os.path.join(dash, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.OA = " + json.dumps(data) + ";\nwindow.OA_MSGS = " + json.dumps(msgs) + ";\n")
