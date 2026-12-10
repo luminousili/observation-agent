@@ -29,11 +29,8 @@ The product is a pipeline, not a chat. `./observe` runs `python3 -m oa.pipeline`
 | `assigner` | sonnet | Puts each label the clusterer left out into an existing process, or marks it "none". Added after the full run (see below). |
 | `drafter` | sonnet | Writes one SOP, checklist, email or template from up to 14 validated quotes, cited as `[E#]`. Code checks the citations. |
 
-Deterministic Python does the rest:
-- parsing, dedup and chunking (`oa/corpus.py`)
-- quote validation (`oa/cite.py`)
-- hours and dollars (`oa/metrics.py`)
-- the report, the dashboard and the server
+Deterministic Python does the rest: parsing, dedup and chunking (`oa/corpus.py`), quote
+validation (`oa/cite.py`), hours and dollars (`oa/metrics.py`), report, dashboard and server.
 
 **Isolation.** Every call runs with `--setting-sources project --strict-mcp-config --tools ""`
 and no session persistence. A throwaway probe agent showed that these flags still let a
@@ -41,25 +38,23 @@ user-level CLAUDE.md load. The runner therefore also sets `CLAUDE_CODE_DISABLE_C
 and `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`, and removes API key variables. After that, the probe
 saw only its own agent file. The probe output was not saved; the journal is the record.
 
-As a tripwire, the runner rejects any reply that contains the local home path. One side
-effect: workers do not see this repo's CLAUDE.md, only their agent file. The run uses the
-Claude Code subscription. "Cost" in the logs is the CLI's notional figure, not spend.
+Replies containing the local home path are rejected as a tripwire. Side effect: workers see
+only their agent file, not this repo's CLAUDE.md. No API key is used; "cost" in the logs is
+the CLI's notional figure.
 
 **Context budgeting.**
 - Map batches are about 48k characters, roughly 20k tokens in and 8k out.
 - Prompts refer to messages by short ids, not paths.
 - An oversized message is split on line boundaries and never skipped. The 350 KB table became 8 parts.
 - The clusterer sees one line per label. The drafter sees only its chosen quotes.
-- In the lead session I kept outputs short (counts, line ranges) and only sampled the big file.
 
 **Parallel work.** 8 map workers run at once. Assigner and drafter calls run 4 to 8 at a
 time. The stages themselves run in order, because each needs the previous one.
 
 **Caching.** Results go to `.cache/<agent>/<sha256>.json`. The key covers the agent file,
 the model, the schema version and the exact prompt. Map output is sorted by chunk, so a rerun
-builds identical prompts. A rerun on the unchanged corpus made 0 model calls and had 120
-cache hits. A test proves the same on a fixture corpus with a `claude` stub that fails if
-called.
+builds identical prompts. A rerun on the unchanged corpus made 0 model calls (120 cache hits);
+a test proves it with a `claude` stub that fails if called.
 
 ## The real run (shipped in `out/`)
 
@@ -99,16 +94,12 @@ Results:
 3. **Process boundaries are model judgement, and recall is partial.**
    - No test checks the grouping.
    - Opportunity #1 includes two off-topic messages: a Texas analysis hand-off and an EOL agreements list. They came in through broad labels. A spot read of the top three processes found only a few misfits like these.
-   - 1,853 of 3,205 messages produced at least one kept claim.
+   - 1,853 of 3,205 messages produced at least one kept claim. That haiku misses little in a 48k batch I checked only by eye.
    - The validator does not repair quotes. A quote that drops `> ` markers or joins a `=` soft break is rejected.
-
-Also taken on faith: haiku reads a 48k-character batch without missing much. I checked that
-by eye on the slice run only.
 
 ## Next week
 
 - Measure minutes per touch with the people who do the work.
 - Add a recall check: sample messages with no claim and see what the mapper missed.
 - Give the assigner a confidence field and review the low-confidence placements.
-- Feed the previous process list to the clusterer so groups stay stable across runs.
 - Time one cold run end to end.
