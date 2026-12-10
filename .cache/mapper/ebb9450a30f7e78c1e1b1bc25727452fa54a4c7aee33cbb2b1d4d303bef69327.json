@@ -1,0 +1,1 @@
+{"agent": "mapper", "model": "haiku", "tag": "C033", "result": {"observations": [{"msg": "M1165", "process": "monthly gas position report by meter", "category": "recurring_report", "quote": "1000484  HPL   TXU-0084   29/ 5/2001     35,924     25,204    +10,720  SCHEDULED  METER-003388", "stall": false}]}}

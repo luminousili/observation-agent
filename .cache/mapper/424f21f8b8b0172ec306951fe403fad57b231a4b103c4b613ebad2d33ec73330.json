@@ -1,0 +1,1 @@
+{"agent": "mapper", "model": "haiku", "tag": "C037", "result": {"observations": [{"msg": "M1165", "process": "monthly position report sent as pasted table", "category": "recurring_report", "quote": "  1002436  HPL   TXU-0036   13/ 1/2001     14,196     41,316    -27,120  PENDING    METER-017052", "stall": false}]}}
