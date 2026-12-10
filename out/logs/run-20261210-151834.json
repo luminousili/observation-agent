@@ -1,0 +1,48 @@
+{
+ "stamp": "20261210-151834",
+ "seconds": 232.0,
+ "stages": {
+  "read": 0.6,
+  "map": 198.2,
+  "cluster": 33.3,
+  "draft": 0.0
+ },
+ "corpus": {
+  "files_read": 3240,
+  "unique_messages": 3205,
+  "duplicate_files": 35,
+  "date_missing": 1,
+  "date_unparseable": 1,
+  "date_out_of_range": 1,
+  "bytes_read": 6787747,
+  "chunks": 104,
+  "largest_file": "corpus/farmer-d/logistics/3221.",
+  "largest_bytes": 350222,
+  "largest_chunks": 8
+ },
+ "failed_chunks": [
+  "C006"
+ ],
+ "model_calls": 107,
+ "cache_hits": 0,
+ "model_failures": 1,
+ "notional_usd": 0.78,
+ "claims_total": 1963,
+ "claims_kept": 1916,
+ "claims_dropped": 47,
+ "drop_reasons": {
+  "quote_not_in_file": 33,
+  "quote_too_short": 14
+ },
+ "cluster": {
+  "distinct_labels": 1552,
+  "unassigned_labels": 935,
+  "label_in_two_processes": 4
+ },
+ "artifact_problems": [],
+ "models": {
+  "map": "haiku",
+  "cluster": "sonnet",
+  "draft": "sonnet"
+ }
+}

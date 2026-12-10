@@ -21,6 +21,7 @@ from .runner import Runner, UsageLimit, ModelError
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_OBS_PER_CHUNK = 60
+ASSIGN_BATCH = 200
 MAX_EVIDENCE_FOR_DRAFT = 14
 ARTIFACT_KINDS = {"sop", "checklist", "email", "template"}
 
@@ -92,7 +93,7 @@ def run_cluster(runner, kept, model, log):
         cats.setdefault(o["process"], Counter())[o["category"]] += 1
     labels = sorted(((lab, cats[lab].most_common(1)[0][0], n) for lab, n in counts.items()),
                     key=lambda x: (-x[2], x[0]))
-    res = runner.run("clusterer", model, cluster_prompt(labels), "cluster", timeout=600)
+    res = runner.run("clusterer", model, cluster_prompt(labels), "cluster", timeout=900)
     clusters, used, problems = [], set(), Counter()
     for i, p in enumerate(res.get("processes", []) if isinstance(res, dict) else [], 1):
         if not isinstance(p, dict) or not isinstance(p.get("name"), str):
@@ -111,10 +112,57 @@ def run_cluster(runner, kept, model, log):
             clusters.append({"id": f"P{i:02d}", "name": p["name"].strip()[:90],
                              "description": str(p.get("description", ""))[:600],
                              "automation": str(p.get("automation", ""))[:600], "labels": members})
-    unassigned = len(labels) - len(used)
-    log(f"cluster: {len(labels)} distinct labels -> {len(clusters)} processes; "
-        f"{unassigned} labels left unassigned; problems {dict(problems)}")
-    return clusters, {"distinct_labels": len(labels), "unassigned_labels": unassigned, **problems}
+    first_pass = len(used)
+    rest = [j for j in range(len(labels)) if j not in used]
+    assigned, judged_none = run_assign(runner, clusters, labels, rest, model, problems)
+    unassigned = len(labels) - len(used) - assigned
+    log(f"cluster: {len(labels)} distinct labels -> {len(clusters)} processes; {first_pass} grouped by the "
+        f"clusterer, {assigned} more placed by the assigner, {judged_none} judged not a recurring process, "
+        f"{unassigned - judged_none} never answered; problems {dict(problems)}")
+    return clusters, {"distinct_labels": len(labels), "grouped_first_pass": first_pass,
+                      "assigned_second_pass": assigned, "judged_not_a_process": judged_none,
+                      "unassigned_labels": unassigned, **problems}
+
+
+def assign_prompt(clusters, labels, batch):
+    procs = "\n".join(f"{c['id']}\t{c['name']}\t{c['description']}" for c in clusters)
+    rows = "\n".join(f"{j}\t{labels[j][1]}\t{labels[j][2]}\t{labels[j][0]}" for j in batch)
+    return ("Processes (id<TAB>name<TAB>description):\n" + procs +
+            "\n\nLabels to place (index<TAB>category<TAB>count<TAB>label):\n" + rows +
+            "\n\nReturn the JSON object described in your instructions.")
+
+
+def run_assign(runner, clusters, labels, rest, model, problems):
+    """Second pass: one clusterer call cannot reliably place ~1,500 labels, so the labels it
+    left out go in batches to the assigner, which picks an existing process or "none"."""
+    by_id = {c["id"]: c for c in clusters}
+    batches = [rest[k:k + ASSIGN_BATCH] for k in range(0, len(rest), ASSIGN_BATCH)]
+    assigned = judged_none = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = [pool.submit(runner.run, "assigner", model, assign_prompt(clusters, labels, b), f"assign{n + 1:02d}")
+                for n, b in enumerate(batches)]
+        for b, fut in zip(batches, futs):
+            try:
+                res = fut.result()
+            except ModelError:
+                problems["assign_batch_failed"] += 1
+                continue
+            allowed, done = set(b), set()
+            rows = res.get("assign") if isinstance(res, dict) else None
+            for row in rows if isinstance(rows, list) else []:
+                if not (isinstance(row, list) and len(row) == 2 and row[0] in allowed and row[0] not in done):
+                    problems["bad_assignment"] += 1
+                    continue
+                j, pid = row
+                done.add(j)
+                if pid in by_id:
+                    by_id[pid]["labels"].append(labels[j][0])
+                    assigned += 1
+                elif pid == "none":
+                    judged_none += 1
+                else:
+                    problems["unknown_process_id"] += 1
+    return assigned, judged_none
 
 
 def pick_evidence(p, kept):

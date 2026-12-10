@@ -28,8 +28,11 @@ ASSUMPTIONS = {
 
 MIN_TOUCHES = 3          # a ranked process needs at least this many distinct messages
 MIN_ACTIVE_MONTHS = 2    # ... spread over at least this many calendar months
-ARTIFACT_MIN_USD = 400   # artifacts are drafted for ranked opportunities at or above this
-ARTIFACT_MAX = 8         # and at most this many, best first (bounds run time)
+# Draft an artifact when the opportunity is worth >= $50/month ($600/year). Turning a draft into a
+# working SOP takes a reviewer about 2 hours ($170 at the stated rate), so at $50/month it pays back
+# within about 4 months; below that, the review costs more than a quarter of the savings.
+ARTIFACT_MIN_USD = 50
+ARTIFACT_MAX = 10        # and at most this many, best first (bounds run time and quota)
 SLOW_REPLY_HOURS = 48
 
 

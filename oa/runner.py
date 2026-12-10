@@ -35,7 +35,8 @@ def extract_json(text):
     if s < 0 or e <= s:
         raise ModelError("no JSON object in reply")
     try:
-        return json.loads(text[s:e + 1])
+        # strict=False: models sometimes leave a raw tab or newline inside a quoted string
+        return json.loads(text[s:e + 1], strict=False)
     except json.JSONDecodeError as ex:
         raise ModelError(f"bad JSON: {ex}") from ex
 
