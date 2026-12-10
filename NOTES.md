@@ -35,7 +35,7 @@ exact prompt. A test reruns the pipeline with a `claude` stub that fails if call
 
 Cold run from a fresh clone with empty `.cache/` and `out/`: `./observe --no-serve` took
 263 s, 149 model calls (`out/logs/run-20261210-154045.*`). Rerun with a `claude` that exits 9
-if called: 0 calls, 149 cache hits, 0.5 s; `out/` is that rerun's render of the same results.
+if called: 0 calls, 149 cache hits, 0.5 s; `out/` is its render.
 
 - 3,240 files read, 3,205 unique; duplicates mapped in `out/logs/files-read.tsv`.
 - 2,009 claims: 1,957 kept, 52 dropped (`out/logs/dropped-claims.jsonl`); 258 taken out of a process by the reviewer (`out/logs/off-process-claims.jsonl`).
@@ -53,7 +53,7 @@ if called: 0 calls, 149 cache hits, 0.5 s; `out/` is that rerun's render of the 
 
 1. **The hours model.** One cited message is one touch. Minutes per touch and automatable
    share per work type are my assumptions, shown in every formula. The archive looks like a
-   sample of four mailboxes (sampling method not confirmed), so the dollars are a ranking and a
+   sample of four mailboxes (sampling not confirmed), so the dollars are a ranking and a
    lower bound, not a forecast.
 2. **The artifact threshold was set after seeing the data.** At $400 a month there would be
    no drafts. $50 a month rests on payback: a reviewer needs about 2 hours ($170) to turn a
@@ -66,6 +66,6 @@ if called: 0 calls, 149 cache hits, 0.5 s; `out/` is that rerun's render of the 
 
 ## Next week
 
-- Measure minutes per touch with the people doing the work.
+- Measure minutes per touch with the people doing it.
 - Recall check: sample messages with no claim.
 - Hand-label memberships to measure the reviewer.
