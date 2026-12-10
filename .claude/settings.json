@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./observe:*)",
+      "Bash(python3 -m oa.pipeline:*)",
+      "Bash(python3 -m oa.serve:*)",
+      "Bash(python3 -m oa.spotcheck:*)",
+      "Bash(python3 -m unittest:*)",
+      "Read(./**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

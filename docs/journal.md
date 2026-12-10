@@ -1,0 +1,50 @@
+# Build journal
+
+Short dated notes: what I asked Claude Code to do, what it got wrong, how that was caught.
+
+## 2026-12-10
+
+**Corpus survey first.** Asked Claude Code to inventory the corpus before writing a parser:
+file counts per mailbox, line endings, encodings, date formats, the largest file.
+Findings it reported and I checked by hand: 3,240 files; almost all CRLF; no non-ASCII bytes;
+61 files with quoted-printable style `=` soft line breaks; one file with no Date
+(`giron-d/sent/795.`), one with an impossible date (`Tues, 32 Febuary 2001 25:61:00`,
+`williams-w3/inbox/142.`), one dated 2031 (`lokay-m/inbox/74.`), and one 350 KB message
+(`farmer-d/logistics/3221.`, a 3,600-line position table with a short request on top).
+
+**Isolation was leaking.** The first headless call used `claude -p --setting-sources project
+--strict-mcp-config --tools ""`. I had Claude Code write a throwaway `probe` agent that
+only reports which instructions it can see. It quoted the first lines of my personal
+global CLAUDE.md files. So `--setting-sources project` does not stop user-level CLAUDE.md
+files from loading. Fix: the runner sets `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` and
+`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` and drops any API key variables from the child
+environment. The probe then saw only its own agent file. `--bare` was rejected because it
+switches auth to an API key, which the brief rules out. The runner also rejects any reply
+that contains the local home path, as a tripwire. Probe agent deleted afterwards.
+
+**Structured output did not come back.** `--json-schema` together with `--agent` and
+`--tools ""` returned no `structured_output` field. Switched to parsing the JSON object
+from the result text and validating every field in Python.
+
+**Dedup was too strict at first.** The first content hash included the Date header and
+found only 3 duplicates. I asked for a count of identical bodies with the same sender,
+recipients and subject: 31 more groups, all with dates exactly some whole hours apart
+(time zone re-stamping between inbox and sent folders). New rule: hash without Date,
+and treat two files as duplicates only if their dates are within 26 hours or one date
+is unusable. Result: 35 duplicate files. One same-body pair a month apart with different
+recipients stays separate, because that is a real re-send.
+
+**Usage-limit detection matched transient errors.** The first regex for "stop, keep the
+cache" also matched "overloaded" and "rate limit". Narrowed it so a transient 529 retries
+instead of ending the run.
+
+**Slice run (120 messages).** 5 map chunks in parallel on haiku took 35 s, clustering on
+sonnet 14 s. 105 claims, 103 kept, 2 dropped. Both drops were right: in one the model
+removed `> ` reply markers, in the other it joined a `=` soft line break ("trans=" +
+"actions"). I kept the validator strict and wrote the recall cost into NOTES.
+
+**Rerun made model calls in the end-to-end test.** The first test of "a rerun calls no
+model" failed: the drafter was called again. Cause: map workers finish in any order, so
+the evidence list (and therefore the drafter prompt and its cache key) changed between
+runs. Fix: sort map output by chunk id before validation. The test now replaces `claude`
+with a script that fails if called, and asserts zero calls on the rerun.

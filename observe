@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The one command. Reads every message in corpus/, runs the project's Claude Code
+# subagents headless (claude -p --agent ...), writes out/, then serves the dashboard
+# on http://127.0.0.1:8765/. Pass --no-serve to stop after writing out/.
+set -euo pipefail
+cd "$(dirname "$0")"
+command -v claude >/dev/null || { echo "Claude Code CLI (claude) not found; install it and log in first." >&2; exit 1; }
+exec python3 -m oa.pipeline "$@"
