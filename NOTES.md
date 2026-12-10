@@ -33,8 +33,9 @@ exact prompt. A test reruns the pipeline with a `claude` stub that fails if call
 
 ## The real run (shipped in `out/`)
 
-One cold run from a fresh clone with empty `.cache/` and `out/`: `./observe --no-serve`
-took 263 s wall time, 149 model calls. Run again with a `claude` that exits 9 if called: 0 model calls, 149 cache hits, 0.5 s.
+Cold run from a fresh clone with empty `.cache/` and `out/`: `./observe --no-serve` took
+263 s, 149 model calls (`out/logs/run-20261210-154045.*`). Rerun with a `claude` that exits 9
+if called: 0 calls, 149 cache hits, 0.5 s; `out/` is that rerun's render of the same results.
 
 - 3,240 files read, 3,205 unique; duplicates mapped in `out/logs/files-read.tsv`.
 - 2,009 claims: 1,957 kept, 52 dropped (`out/logs/dropped-claims.jsonl`); 258 taken out of a process by the reviewer (`out/logs/off-process-claims.jsonl`).
@@ -67,4 +68,4 @@ took 263 s wall time, 149 model calls. Run again with a `claude` that exits 9 if
 
 - Measure minutes per touch with the people doing the work.
 - Recall check: sample messages with no claim.
-- Hand-label process memberships to measure the reviewer.
+- Hand-label memberships to measure the reviewer.

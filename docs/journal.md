@@ -74,5 +74,5 @@ run once headless (output in `out/logs/slash-observe-output.txt`, from the earli
 ## 2026-12-10, pre-send check
 
 - **Off-topic evidence in #1.** The assigner had placed a Texas analysis hand-off and an EOL agreements list in the top opportunity from their labels alone. It now sees one subject and quote per label, and a new `reviewer` agent checks each process's quotes (258 removed, listed in `out/logs/off-process-claims.jsonl`). One assigner reply had quoted indexes; they now parse.
-- **Timed cold run.** Fresh clone, empty `.cache/` and `out/`: `./observe --no-serve` took 263 s with 149 model calls. Rerun with a failing `claude` stub: 0 calls, 149 cache hits. `out/` is that run.
+- **Timed cold run.** Fresh clone, empty `.cache/` and `out/`: `./observe --no-serve` took 263 s with 149 model calls. Rerun with a failing `claude` stub: 0 calls, 149 cache hits. `out/` is the rerun's render of the cold run's cached results; the cold run's own log is `out/logs/run-20261210-154045.*`.
 - **Dashboard.** Headless crawl of every link: 1,761 pages, 1,106 message pages, all resolve. The overview sub-counts and the formula results now link too.
