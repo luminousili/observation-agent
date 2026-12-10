@@ -81,7 +81,7 @@ def build_processes(clusters, kept, messages):
     obs_by_cluster = defaultdict(list)
     for i, o in enumerate(kept):
         cid = label_to_cluster.get(o["process"])
-        if cid:
+        if cid and "off_process" not in o:  # taken out by the reviewer pass
             obs_by_cluster[cid].append(i)
 
     ranked, unranked = [], []

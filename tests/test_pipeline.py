@@ -131,6 +131,28 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(p["usd_per_month"], round(p["hours_per_month"] * 85))
 
 
+class AssignPromptTests(unittest.TestCase):
+    def test_assigner_sees_an_example_quote_and_subject_per_label(self):
+        class M:
+            subject = "EOL list"
+        kept = [{"process": "weekly contract status report", "msg": "M1", "quote": "EOL Agreements  are\nnot included"},
+                {"process": "weekly contract status report", "msg": "M2", "quote": "a later quote"}]
+        ex = pipeline.label_examples(kept, {"M1": M()})
+        clusters = [{"id": "P01", "name": "California capacity report", "description": "Weekly report."}]
+        prompt = pipeline.assign_prompt(clusters, [("weekly contract status report", "recurring_report", 2)], [0], ex)
+        self.assertIn("0\trecurring_report\t2\tweekly contract status report\tEOL list\tEOL Agreements are not included", prompt)
+        self.assertNotIn("a later quote", prompt)
+
+
+class ReviewTests(unittest.TestCase):
+    def test_rejected_rows_leave_the_process_and_bad_rows_are_ignored(self):
+        kept = [{"process": "a", "msg": "M1"}, {"process": "a", "msg": "M2"}, {"process": "a", "msg": "M3"}]
+        n = pipeline.apply_review({"reject": ["2", 2, 9, "x"]}, "P01", [0, 1, 2], kept)
+        self.assertEqual(n, 1)
+        self.assertEqual([o.get("off_process") for o in kept], [None, "P01", None])
+        self.assertEqual(pipeline.apply_review("not json", "P01", [0], kept), 0)
+
+
 class RunnerTests(unittest.TestCase):
     def test_child_env_has_no_api_key_and_no_claude_md(self):
         os.environ["ANTHROPIC_API_KEY"] = "sk-test"

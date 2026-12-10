@@ -22,6 +22,8 @@ elif agent == "clusterer":
     n = sum(1 for l in prompt.splitlines() if re.match(r"^\d+\t", l))
     out = {"processes": [{"name": "Nomination changes", "description": "Counterparties ask for nomination changes.",
                           "automation": "A request form feeding the scheduling system.", "members": list(range(n))}]}
+elif agent == "reviewer":
+    out = {"reject": ["1"] if "Evidence rows" in prompt else []}
 else:
     out = {"kind": "checklist", "title": "Nomination change checklist",
            "body": "## Steps\n\n1. Read the request [E1].\n2. Change the nomination and confirm back [E2].\n"

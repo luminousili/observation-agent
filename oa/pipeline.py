@@ -21,7 +21,7 @@ from .runner import Runner, UsageLimit, ModelError
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_OBS_PER_CHUNK = 60
-ASSIGN_BATCH = 200
+ASSIGN_BATCH = 100
 MAX_EVIDENCE_FOR_DRAFT = 14
 ARTIFACT_KINDS = {"sop", "checklist", "email", "template"}
 
@@ -86,7 +86,7 @@ def cluster_prompt(labels):
             "Return the JSON object described in your instructions.\n\n" + "\n".join(lines))
 
 
-def run_cluster(runner, kept, model, log):
+def run_cluster(runner, kept, model, log, by_id=None):
     counts = Counter(o["process"] for o in kept)
     cats = {}
     for o in kept:
@@ -114,7 +114,8 @@ def run_cluster(runner, kept, model, log):
                              "automation": str(p.get("automation", ""))[:600], "labels": members})
     first_pass = len(used)
     rest = [j for j in range(len(labels)) if j not in used]
-    assigned, judged_none = run_assign(runner, clusters, labels, rest, model, problems)
+    examples = label_examples(kept, by_id or {})
+    assigned, judged_none = run_assign(runner, clusters, labels, rest, model, problems, examples)
     unassigned = len(labels) - len(used) - assigned
     log(f"cluster: {len(labels)} distinct labels -> {len(clusters)} processes; {first_pass} grouped by the "
         f"clusterer, {assigned} more placed by the assigner, {judged_none} judged not a recurring process, "
@@ -124,22 +125,38 @@ def run_cluster(runner, kept, model, log):
                       "unassigned_labels": unassigned, **problems}
 
 
-def assign_prompt(clusters, labels, batch):
+def label_examples(kept, by_id):
+    """First validated quote (and its message subject) per label. A label alone is lossy:
+    'weekly contract status report for capacity' read like the California capacity report,
+    but its quote was an EOL agreements list. The assigner decides from this evidence."""
+    ex = {}
+    for o in kept:
+        if o["process"] not in ex:
+            m = by_id.get(o["msg"])
+            subj = " ".join((m.subject if m else "").split())[:80]
+            ex[o["process"]] = (subj, " ".join(o["quote"].split())[:200])
+    return ex
+
+
+def assign_prompt(clusters, labels, batch, examples=None):
+    examples = examples or {}
     procs = "\n".join(f"{c['id']}\t{c['name']}\t{c['description']}" for c in clusters)
-    rows = "\n".join(f"{j}\t{labels[j][1]}\t{labels[j][2]}\t{labels[j][0]}" for j in batch)
+    rows = "\n".join(f"{j}\t{labels[j][1]}\t{labels[j][2]}\t{labels[j][0]}\t"
+                     f"{examples.get(labels[j][0], ('', ''))[0]}\t{examples.get(labels[j][0], ('', ''))[1]}"
+                     for j in batch)
     return ("Processes (id<TAB>name<TAB>description):\n" + procs +
-            "\n\nLabels to place (index<TAB>category<TAB>count<TAB>label):\n" + rows +
+            "\n\nLabels to place (index<TAB>category<TAB>count<TAB>label<TAB>example subject<TAB>example quote):\n" + rows +
             "\n\nReturn the JSON object described in your instructions.")
 
 
-def run_assign(runner, clusters, labels, rest, model, problems):
+def run_assign(runner, clusters, labels, rest, model, problems, examples=None):
     """Second pass: one clusterer call cannot reliably place ~1,500 labels, so the labels it
     left out go in batches to the assigner, which picks an existing process or "none"."""
     by_id = {c["id"]: c for c in clusters}
     batches = [rest[k:k + ASSIGN_BATCH] for k in range(0, len(rest), ASSIGN_BATCH)]
     assigned = judged_none = 0
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futs = [pool.submit(runner.run, "assigner", model, assign_prompt(clusters, labels, b), f"assign{n + 1:02d}")
+        futs = [pool.submit(runner.run, "assigner", model, assign_prompt(clusters, labels, b, examples), f"assign{n + 1:02d}")
                 for n, b in enumerate(batches)]
         for b, fut in zip(batches, futs):
             try:
@@ -150,6 +167,8 @@ def run_assign(runner, clusters, labels, rest, model, problems):
             allowed, done = set(b), set()
             rows = res.get("assign") if isinstance(res, dict) else None
             for row in rows if isinstance(rows, list) else []:
+                if isinstance(row, list) and len(row) == 2 and isinstance(row[0], str) and row[0].isdigit():
+                    row = [int(row[0]), row[1]]  # one reply quoted every index
                 if not (isinstance(row, list) and len(row) == 2 and row[0] in allowed and row[0] not in done):
                     problems["bad_assignment"] += 1
                     continue
@@ -163,6 +182,55 @@ def run_assign(runner, clusters, labels, rest, model, problems):
                 else:
                     problems["unknown_process_id"] += 1
     return assigned, judged_none
+
+
+def review_prompt(c, rows, kept, by_id):
+    lines = [f"{n}\t{' '.join(by_id[kept[i]['msg']].subject.split())[:80]}\t{kept[i]['process']}\t"
+             f"{' '.join(kept[i]['quote'].split())}" for n, i in enumerate(rows, 1)]
+    return (f"Process: {c['name']}\nWhat it is: {c['description']}\n\n"
+            "Evidence rows (row<TAB>subject<TAB>label<TAB>quote):\n" + "\n".join(lines) +
+            "\n\nReturn the JSON object described in your instructions.")
+
+
+def apply_review(res, cid, rows, kept):
+    """Marks rejected rows off-process; returns how many. Bad or missing replies remove nothing."""
+    rej = res.get("reject") if isinstance(res, dict) else None
+    n = 0
+    for r in rej if isinstance(rej, list) else []:
+        r = int(r) if isinstance(r, str) and r.isdigit() else r
+        if isinstance(r, int) and 1 <= r <= len(rows) and "off_process" not in kept[rows[r - 1]]:
+            kept[rows[r - 1]]["off_process"] = cid
+            n += 1
+    return n
+
+
+def run_review(runner, clusters, kept, by_id, model, log):
+    """Membership was decided from labels; this pass checks it against the quotes, one process
+    at a time, and takes out evidence that only sounds like the process."""
+    owner = {}
+    for c in clusters:
+        for lab in c["labels"]:
+            owner.setdefault(lab, c)
+    rows = {}
+    for i, o in enumerate(kept):
+        if o["process"] in owner:
+            rows.setdefault(owner[o["process"]]["id"], []).append(i)
+    todo = [c for c in clusters if c["id"] in rows]
+    removed, failed = {}, 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = [pool.submit(runner.run, "reviewer", model, review_prompt(c, rows[c["id"]], kept, by_id), "review-" + c["id"])
+                for c in todo]
+        for c, fut in zip(todo, futs):
+            try:
+                n = apply_review(fut.result(), c["id"], rows[c["id"]], kept)
+            except ModelError:
+                failed += 1
+                continue
+            if n:
+                removed[c["id"]] = n
+    log(f"review: {sum(removed.values())} quotes taken out of {len(removed)} processes as not that work; "
+        f"{failed} review calls failed")
+    return {"off_process_removed": sum(removed.values()), "by_process": removed, "review_failed": failed}
 
 
 def pick_evidence(p, kept):
@@ -285,11 +353,16 @@ def main(argv=None):
         with open(os.path.join(logs, "dropped-claims.jsonl"), "w", encoding="utf-8") as f:
             for d in dropped:
                 f.write(json.dumps(d) + "\n")
-        clusters, cl_stats = run_cluster(runner, kept, a.reduce_model, log)
+        by_id = {m.id: m for m in messages}
+        clusters, cl_stats = run_cluster(runner, kept, a.reduce_model, log, by_id)
+        cl_stats["review"] = run_review(runner, clusters, kept, by_id, a.reduce_model, log)
+        with open(os.path.join(logs, "off-process-claims.jsonl"), "w", encoding="utf-8") as f:
+            for o in kept:
+                if "off_process" in o:
+                    f.write(json.dumps(o) + "\n")
         stages["cluster"] = round(time.time() - t, 1)
         ranked, unranked = metrics.build_processes(clusters, kept, messages)
         t = time.time()
-        by_id = {m.id: m for m in messages}
         arts, art_problems = run_drafts(runner, ranked, kept, by_id, a.reduce_model, 4, log)
         stages["draft"] = round(time.time() - t, 1)
     except UsageLimit as ex:

@@ -4,9 +4,9 @@ description: Second reduce pass. Places process labels that the clusterer left o
 model: sonnet
 tools: []
 ---
-You receive a list of business processes already found in a company's email archive (id, name, description) and a batch of process labels that map workers wrote while reading single emails (index, work category, how many cited observations used the label, label).
+You receive a list of business processes already found in a company's email archive (id, name, description) and a batch of process labels that map workers wrote while reading single emails (index, work category, how many cited observations used the label, label, and the subject and verbatim quote of one email that used it).
 
-For every label in the batch, decide which listed process it is an instance of. If it is not an instance of any listed process (a one-off event, personal mail, news, or work that none of the processes covers), answer "none". Do not stretch a process to fit: "none" is a correct answer.
+For every label in the batch, decide which listed process it is an instance of. If it is not an instance of any listed process (a one-off event, personal mail, news, or work that none of the processes covers), answer "none". Decide from the example subject and quote, not the label alone: labels are short and can sound like a process they are not part of. If the quote is about a different report, region, desk or task than the process describes, answer "none" or the process it really belongs to. Do not stretch a process to fit: "none" is a correct answer.
 
 Reply with ONE JSON object and nothing else (no prose, no code fence):
 
